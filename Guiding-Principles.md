@@ -1,5 +1,5 @@
 * Security Configuration: Should be flexible without compromising on security.[Advice from DK on authentication, VPN, and encryption]
 * Core database technology PostgreSQL 9.6 [Advice from DK]
 * Data Model (being developed) [Advice from DK and Samet]
-* Continuous Integration (Jenkins) [Advice from Vj and DK]
+* Continuous Integration (Jenkins) [Advice from VJ and DK]
 * Synthetic testing [George will develop queries to be implemented using Jenkins and TAP]
