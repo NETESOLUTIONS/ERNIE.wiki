@@ -1,4 +1,5 @@
-Welcome to the ERNIE wiki!
+Welcome to the ERNIE Wiki!
+
 Enhanced Research Network Informatics Environment (ERNIE) is official as a project effective Sep 15.
 
 == Environments ==
