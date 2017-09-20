@@ -1,6 +1,8 @@
 Welcome to the ERNIE Wiki!
 
-Looking for Wiki's '''Table of Contents'''? See the custom sidebar and the list of all pages on the right.
+ERNIE (Enhanced Research Network Informatics Environment) SBIR/NIDA project
+
+* Looking for Wiki's '''Table of Contents'''? See the custom sidebar and the list of all pages on the right.
 
 == About this Wiki ==
 * This Wiki runs on [https://help.github.com/articles/about-github-wikis GitHub Wiki engine] that supports 9 types of Wiki markup. The convention is to use [https://www.mediawiki.org/wiki/Help:Formatting MediaWiki markup] which is the one that should be most familiar to team members.
