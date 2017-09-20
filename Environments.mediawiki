@@ -1,7 +1,5 @@
 == Prod ==
 === Servers ===
-== Prod ==
-=== Servers ===
 ETL/Postgres DB server: <code>[xxxx].eastus2.cloudapp.azure.com</code>
 * CentOS Linux release 7.4.1708 (Core)
 
