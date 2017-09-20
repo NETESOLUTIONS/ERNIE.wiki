@@ -1,6 +1,6 @@
 Welcome to the ERNIE Wiki!
 
-ERNIE (Enhanced Research Network Informatics Environment) SBIR/NIDA project
+= ERNIE (Enhanced Research Network Informatics Environment) SBIR/NIDA project =
 
 * Looking for Wiki's '''Table of Contents'''? See the custom sidebar and the list of all pages on the right.
 
