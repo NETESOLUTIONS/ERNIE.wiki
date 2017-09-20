@@ -32,7 +32,6 @@ ERNIE (Enhanced Research Network Informatics Environment) SBIR/NIDA project
 ** [[GitHub Dark Script|https://github.com/StylishThemes/GitHub-Dark-Script]] browser user script allows users to toggle word-wrapping of triple-backquoted code blocks.
 
 === This Wiki's conventions ===
-* Obsolete pages, information on completed projects and technologies no longer in active use by NETE should be moved to the Archive directory using Git. They still would show up in the list of all pages, but will be rendered with a custom Archive footer to highlight them as archived.
 * Important (as in mandatory) items are highlighted in '''bold'''
 * Variable parts are denoted in single braces. For example: <code>{project directory}</code> should be substituted by the actual project directory that is applicable to you.
 * Command line execution is denoted like this: <code>>command parameters</code>
