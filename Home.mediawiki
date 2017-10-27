@@ -9,9 +9,9 @@ Welcome to the ERNIE Wiki!
 # Two-Factor Authentication with Google Authenticator
 # Hardening Linux servers
 #* Authorization policy locks the account on the fifth attempt for 15 minutes (set in <code>/etc/pam.d/system-auth</code>)
-# Only port 22 (SSH) is opened
-# Avoiding passwords in the scripts, documents committed to GitHub or server logs. Keep passwords in secure locations: locally or Jenkins credential vaults.
-# [ ] TBD Is this in place? Anti-virus scanning of all incoming data files: <code>ClamAV</code>
+# Only port 22 (SSH) is open
+# Avoiding passwords in the scripts, documents committed to GitHub or server logs. Keeping passwords in secure locations: locally or Jenkins credential vaults.
+# [ ] TODO. Anti-virus scanning of all incoming data files: <code>ClamAV</code>
 
 Azure Enhanced Security (Standard tier):
 # Security assessment
