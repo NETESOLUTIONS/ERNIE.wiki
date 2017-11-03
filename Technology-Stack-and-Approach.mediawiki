@@ -11,7 +11,7 @@ See the entire technical stack below along with the reasoning behind choosing pa
 === ETL ===
 * CentOS Linux 7.3.1611
 * Python 2.7, Anaconda2
-** ''More flexibility than provided by specialized ETL tools, e.g. Pentaho Community Edition ETL''
+** ''More flexibility than provided by specialized ETL tools, e.g. Pentaho Community Edition ETL. Community edition has significant limitations.''
 * [ ] TODO. Anti-virus: <code>ClamAV</code>
 
 === Tools and Infrastructure ===
