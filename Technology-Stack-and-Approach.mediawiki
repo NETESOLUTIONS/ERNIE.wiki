@@ -1,5 +1,27 @@
 * Agile development
-* Core database technology: PostgreSQL 9.6
 * Data Model is being developed
 * Continuous Integration: Jenkins
-* Automated synthetic testing: George will develop queries to be implemented using Jenkins and TAP
+
+See the entire technical stack below along with the reasoning behind choosing particular components in ''italics''. Unless specified, all software is Free and/or Open Source.
+
+=== DB ===
+* Postgres DB: PostgreSQL 9.6.x on CentOS Linux 7.3.1611
+** ''HBase HDInsight cluster as an alternative is not beneficial.''
+
+=== ETL ===
+* CentOS Linux 7.3.1611
+* Python 2.7, Anaconda2
+** ''More flexibility than provided by specialized ETL tools, e.g. Pentaho Community Edition ETL''
+* [ ] TODO. Anti-virus: <code>ClamAV</code>
+
+=== Tools and Infrastructure ===
+* Version Control: Git
+* Continuous Integration: Jenkins
+* Tickets: JIRA
+* Automated Testing: George will develop queries to be tested using Jenkins and TAP. 
+** [http://pgtap.org pgTap]
+** [http://use.perl.org/use.perl.org/_jdavidb/journal/30641.html PL/SQL TAP]
+** [https://wiki.jenkins.io/display/JENKINS/TAP+Plugin Jenkins TAP Plugin]
+
+== Documentation ==
+* [http://wokinfo.com/wok-ws-docs Web of Science Web Services]
