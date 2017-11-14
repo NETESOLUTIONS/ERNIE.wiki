@@ -4,24 +4,7 @@ Welcome to the ERNIE Wiki!
 
 * [[Environments]]
 * [[Technology Stack and Approach]]
-
-== Security Practices ==
-# Two-Factor Authentication with Google Authenticator
-# Hardening Linux servers
-#* Authorization policy locks the account on the fifth attempt for 15 minutes (set in <code>/etc/pam.d/system-auth</code>)
-# Only port 22 (SSH) is open
-# Avoiding passwords in the scripts, documents committed to GitHub or server logs. Keeping passwords in secure locations: locally or Jenkins credential vaults.
-# [ ] TODO. Anti-virus scanning of all incoming data files: <code>ClamAV</code>
-
-Azure Enhanced Security (Standard tier):
-# Security assessment
-# Security recommendations
-# Basic security policy
-# Connected partner solutions
-# Just in time VM Access
-# Adaptive application controls
-# Network threat detection
-# VM threat detection
+* [[Operations]]
 
 == About this Wiki ==
 * This Wiki runs on [https://help.github.com/articles/about-github-wikis GitHub Wiki engine] that supports 9 types of Wiki markup. The convention is to use [https://www.mediawiki.org/wiki/Help:Formatting MediaWiki markup] which is the one that should be most familiar to team members.
