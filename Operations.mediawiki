@@ -6,6 +6,14 @@
 # Avoiding passwords in the scripts, documents committed to GitHub or server logs. Keeping passwords in secure locations: locally or Jenkins credential vaults.
 # Anti-virus scanning of all incoming data files: <code>ClamAV</code>
 
+== Backup ==
+=== Azure VMs ===
+Backup using Azure Recovery Vault is set up for all VMs with the following policy:
+* Backup Frequency: Daily at 3:00 AM EST
+* Retention of daily backup point: Retain backup taken every day at 3:00 AM for 5 Day(s)
+* Retention of weekly backup point: Retain backup is taken every week on Sunday at 3:00 AM for 4 Week(s)
+* Retention of monthly backup point: Retain backup taken every month on 1 at 3:00 AM for 6 Month(s)
+
 == Jenkins ==
 === Upgrade ===
 Upgrade manually after you see an upgrade notification message in Jenkins UI:
