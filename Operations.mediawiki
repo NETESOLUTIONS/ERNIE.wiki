@@ -8,4 +8,9 @@
 
 == Jenkins ==
 === Upgrade ===
-* [https://github.com/NETESOLUTIONS/tech/wiki/Build-and-Deployment-Recipes#Linux-2 Upgrade manually] after you see an upgrade notification message in Jenkins UI
+Upgrade manually after you see an upgrade notification message in Jenkins UI:
+```Bash
+sudo service jenkins start
+sudo yum update jenkins
+sudo service jenkins stop
+```
