@@ -1,9 +1,11 @@
 == Prod ==
 === Servers ===
-ETL/Postgres DB server: <code>[xxxx].[yyyy].[zzzz].azure.com</code> (obtain the actual name from a team member)
+ETL/Postgres DB server: <code>[xxxx].azure.com</code> (obtain the actual name from a team member)
+Solr server: <code>[xxxx].azure.com</code>
+
 * CentOS Linux release 7.4.1708 (Core)
 
-The server is accessible over the Internet using SSH keys and two-factor authentication with Google Authenticator. Here are the steps to get access:
+The servers are accessible over the Internet using SSH keys and two-factor authentication with Google Authenticator. Here are the steps to get access:
 # <code>>ssh-keygen -t rsa -b 2048 -C "{your_email}@nete.com"</code>
 # Have your Linux account created.
 # Give your public key (<code>~/.ssh/id_rsa.pub</code>) to a team member to add on the server to <code>authorized_keys</code>
