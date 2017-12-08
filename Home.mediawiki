@@ -6,6 +6,11 @@ Welcome to the ERNIE Wiki!
 * [[Technology Stack and Approach]]
 * [[Operations]]
 
+== Big Picture ==
+[[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram.png]]
+* [https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram.png Image link / zoom-in]
+* Legend:[[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram%20Legend.png]]
+
 == About this Wiki ==
 * This Wiki runs on [https://help.github.com/articles/about-github-wikis GitHub Wiki engine] that supports 9 types of Wiki markup. The convention is to use [https://www.mediawiki.org/wiki/Help:Formatting MediaWiki markup] which is the one that should be most familiar to team members.
 ** Advanced help (e.g. how do I make a pre-formatted block inside a numbered list?) could be obtained at [https://meta.wikimedia.org/wiki/Help:Editing_FAQ MediaWiki Editing FAQ]
