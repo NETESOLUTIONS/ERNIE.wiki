@@ -1,4 +1,4 @@
-== Deployment Big Picture ==
+== Deployment and Infrastucture ==
 [[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/ERNIE%20C4%20Deployment%20Diagram.png]]
 * [https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/ERNIE%20C4%20Deployment%20Diagram.png Image link / zoom-in]
 * Legend:[[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram%20Legend.png]]
