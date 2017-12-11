@@ -2,14 +2,15 @@ Welcome to the ERNIE Wiki!
 
 '''ERNIE (Enhanced Research Network Informatics Environment) SBIR/NIDA project'''
 
-* [[Environments]]
-* [[Technology Stack and Approach]]
 * [[Operations]]
+* [[Technology Stack and Approach]]
 
 == Big Picture ==
 [[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram.png]]
 * [https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram.png Image link / zoom-in]
 * Legend:[[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram%20Legend.png]]
+
+Also see [[Operations#Deployment_Big_Picture|Deployment Big Picture]].
 
 == About this Wiki ==
 * This Wiki runs on [https://help.github.com/articles/about-github-wikis GitHub Wiki engine] that supports 9 types of Wiki markup. The convention is to use [https://www.mediawiki.org/wiki/Help:Formatting MediaWiki markup] which is the one that should be most familiar to team members.
