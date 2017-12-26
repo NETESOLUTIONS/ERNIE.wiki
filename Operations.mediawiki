@@ -6,8 +6,10 @@
 == Environments ==
 === Prod ===
 ==== Servers ====
-ETL/Postgres DB server: <code>[xxxx].azure.com</code> (obtain the actual name from a team member)
-Solr server: <code>[xxxx].azure.com</code>
+# ETL/Postgres DB server: <code>[xxxx].azure.com</code> (obtain the actual name from a team member).
+#* Azure Standard D8s v3: 8 VCPUs, 32 GB RAM
+# Solr server: <code>[xxxx].azure.com</code>
+#* Azure Standard DS4: 8 VCPUs, 28 GB RAM
 
 * CentOS Linux release 7.4.1708 (Core)
 
