@@ -8,6 +8,9 @@ See the entire technical stack below along with the reasoning behind choosing pa
 * Postgres DB: PostgreSQL 9.6.x on CentOS Linux 7.3.1611
 ** ''HBase HDInsight cluster as an alternative is not beneficial.''
 
+=== Search Server ===
+* Apache Solr 7.1.0
+
 === ETL ===
 * CentOS Linux 7.3.1611
 * Python 2.7, Anaconda2
