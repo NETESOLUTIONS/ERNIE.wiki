@@ -104,6 +104,11 @@ ALTER SYSTEM
 # Only port 22 (SSH) is open
 # Avoiding passwords in the scripts, documents committed to GitHub or server logs. Keeping passwords in secure locations: locally or Jenkins credential vaults.
 # Anti-virus scanning of all incoming data files: <code>ClamAV</code>
+# Minimum password requirement:
+#* Length >= 6
+#* At least 1 digit
+#* At least 1 uppercase letter
+#* Could not be based on a single dictionary word
 
 == Backup ==
 === Azure VMs ===
