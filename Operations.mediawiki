@@ -105,7 +105,7 @@ ALTER SYSTEM
 # Two-Factor Authentication with Google Authenticator
 # Hardening Linux servers
 #* Authorization policy locks the account on the fifth attempt for 15 minutes (set in <code>/etc/pam.d/system-auth</code>)
-# Firewalling using [https://portal.azure.com/#resource/subscriptions/efbef82a-58a0-4853-bad2-3bdc1236ec8f/resourceGroups/ERNIE/providers/Microsoft.Network/networkSecurityGroups/ernie1-nsg/overview Azure Netowrk Security Group firewall]: opening only port 22 (SSH) for inbound traffic.
+# Firewalling using [https://portal.azure.com/#resource/subscriptions/efbef82a-58a0-4853-bad2-3bdc1236ec8f/resourceGroups/ERNIE/providers/Microsoft.Network/networkSecurityGroups/ernie1-nsg/overview Azure Network Security Group (NSG) firewall]: opening only port 22 (SSH) for inbound traffic.
 # Avoiding passwords in the scripts, documents committed to GitHub or server logs. Keeping passwords in secure locations: locally or Jenkins credential vaults.
 # Anti-virus scanning of all incoming data files: <code>ClamAV</code>
 # Minimum password requirement:
