@@ -11,6 +11,7 @@
 # Create an Email integration in [https://neteteam.slack.com/apps/A0F7VRFKN-jenkins-ci NETE Slack] for ERNIE Servers to post to <code>#ernie-notifications</code>
 # <code>email_to = {Slack integration email}</code>
 # <code>systemctl start yum-cron</code>
+* [https://linuxaria.com/howto/enabling-automatic-updates-in-centos-7-and-rhel-7 Reference]
 
 === Disable Linux Firewall ===
 * [ ] TBD [http://jira.nete.com/browse/PAR-496 PAR-496 Evaluate a need in firewalling]
