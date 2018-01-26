@@ -110,13 +110,64 @@ To scan files periodically, create a Jenkins jobs, running e.g. <code>sudo clams
 For more info, see [https://hostpresto.com/community/tutorials/how-to-install-clamav-on-centos-7/ How to Install ClamAV on CentOS 7].
 
 == Postgres ==
-* Install Postgress per [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Linux_Installation Database Recipes]
-* Set up system user: <code>pardi_admin</code>
-** Trust access for local / tunnel connections in <code>/var/lib/pgsql/9.6/data/pg_hba.conf</code>:
-*** <code>host all pardi_admin ::1/128 trust</code>
-* Configure Postgres parameters:
-** <code>ALTER SYSTEM SET max_locks_per_transaction = 128;</code>
-** Restart Postgres: <code>>sudo systemctl restart postgresql-9.6</code>
+* Also see [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Linux_Installation Database Recipes]
+
+==== Installation ====
+1. Install
+```Bash
+sudo yum install https://download.postgresql.org/pub/repos/yum/9.6/redhat/rhel-7-x86_64/pgdg-centos96-9.6-3.noarch.rpm
+sudo yum install postgresql96
+sudo yum install postgresql96-server
+# TBD
+sudo adduser --system postgres
+# Database cluster = /var/lib/pgsql/9.6/data
+sudo /usr/pgsql-9.6/bin/postgresql96-setup initdb
+sudo systemctl enable postgresql-9.6
+sudo systemctl start postgresql-9.6
+```
+
+2. Initial Postgres setup
+Using <code>>sudo -u postgres psql</code>:
+```SQL
+-- Requires server restart
+ALTER SYSTEM
+   SET listen_addresses = '*';
+
+ALTER SYSTEM
+   SET log_statement = 'none';
+
+-- Requires server restart
+ALTER SYSTEM
+   SET shared_buffers = '10GB';
+
+ALTER SYSTEM
+   SET work_mem = '1GB';
+
+## For each user ##
+CREATE USER {Unix username} SUPERUSER;
+# For password/md5 authentication (remote connections)
+ALTER USER {user} WITH PASSWORD '{password}';
+
+## DB ##
+CREATE DATABASE {main DB} OWNER {user};
+```
+
+3. Restart server under original user:
+<code>>sudo systemctl restart postgresql-9.6</code>
+
+4. Allocate hard drive space and create tablespaces. See [[Database Recipes#Server Performance Tuning|tips below]].
+
+* Make sure that the Postgres service user which was set up above (<code>postgres</code>) can read and write to the parent and the actual tablespace directories.
+
+* Create tablespaces for data and temp area.
+
+* Set default tablespaces:
+```SQL
+ALTER DATABASE {db} SET TABLESPACE data1;
+
+ALTER SYSTEM
+   SET temp_tablespaces = temp;
+```
 
 === Default client parameters ===
 * <code>/etc/profile.d/postgres_defaults.sh</code>:
