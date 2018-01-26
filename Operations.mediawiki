@@ -27,85 +27,12 @@ The servers are accessible over the Internet using SSH keys and two-factor authe
 #* Then you should be prompted for "Verification code". Enter code from Google Authenticator.
 # From now on you can connect as usual: <code>>ssh {user}@[xxxx].[yyyy].[zzzz].azure.com</code>.
 
-== Setup ==
-* Disable Linux <code>firewalld</code> service: >sudo systemctl disable firewalld
-** ''Azure does fire-walling so we don't need <code>firewalld</code> nor <code>iptables</code> firewalls. The hardening script enables <code>iptables</code>/<code>ip6tables</code>, but doesn't do anything with <code>firewalld</code>.''
-
-=== DB ===
-Postgres 9.6.5. 
-
-==== Installation ====
-1. Install
-```Bash
-sudo yum install https://download.postgresql.org/pub/repos/yum/9.6/redhat/rhel-7-x86_64/pgdg-centos96-9.6-3.noarch.rpm
-sudo yum install postgresql96
-sudo yum install postgresql96-server
-# TBD
-sudo adduser --system postgres
-# Database cluster = /var/lib/pgsql/9.6/data
-sudo /usr/pgsql-9.6/bin/postgresql96-setup initdb
-sudo systemctl enable postgresql-9.6
-sudo systemctl start postgresql-9.6
-```
-
-2. Initial Postgres setup
-Using <code>>sudo -u postgres psql</code>:
-```SQL
--- Requires server restart
-ALTER SYSTEM
-   SET listen_addresses = '*';
-
-ALTER SYSTEM
-   SET log_statement = 'none';
-
--- Requires server restart
-ALTER SYSTEM
-   SET shared_buffers = '10GB';
-
-ALTER SYSTEM
-   SET work_mem = '1GB';
-
-## For each user ##
-CREATE USER {Unix username} SUPERUSER;
-# For password/md5 authentication (remote connections)
-ALTER USER {user} WITH PASSWORD '{password}';
-
-## DB ##
-CREATE DATABASE {main DB} OWNER {user};
-```
-
-3. Restart server under original user:
-<code>>sudo systemctl restart postgresql-9.6</code>
-
-4. Allocate hard drive space and create tablespaces. See [[Database Recipes#Server Performance Tuning|tips below]].
-
-* Make sure that the Postgres service user which was set up above (<code>postgres</code>) can read and write to the parent and the actual tablespace directories.
-
-* Create tablespaces for data and temp area, for example:
-```SQL
-CREATE TABLESPACE data1 LOCATION '/erniedev_data1/data';
-CREATE TABLESPACE data2 LOCATION '/erniedev_data2/data';
-CREATE TABLESPACE data3 LOCATION '/erniedev_data3/data';
-CREATE TABLESPACE data4 LOCATION '/erniedev_data4/data';
-CREATE TABLESPACE data5 LOCATION '/erniedev_data5/data';
-CREATE TABLESPACE data6 LOCATION '/erniedev_data6/data';
-CREATE TABLESPACE data7 LOCATION '/erniedev_data7/data';
-CREATE TABLESPACE temp LOCATION '/erniedev_data8/data';
-```
-
-* Set default tablespaces:
-```SQL
-ALTER DATABASE {db} SET TABLESPACE data1;
-
-ALTER SYSTEM
-   SET temp_tablespaces = temp;
-```
-
 == Security Practices ==
 # Two-Factor Authentication with Google Authenticator
 # Hardening Linux servers
 #* Authorization policy locks the account on the fifth attempt for 15 minutes (set in <code>/etc/pam.d/system-auth</code>)
 # Firewalling using [https://portal.azure.com/#resource/subscriptions/efbef82a-58a0-4853-bad2-3bdc1236ec8f/resourceGroups/ERNIE/providers/Microsoft.Network/networkSecurityGroups/ernie1-nsg/overview Azure Network Security Group (NSG) firewall]: opening only port 22 (SSH) for inbound traffic.
+# Automatic updates of all installed OS/app <code>yum</code> packages
 # Avoiding passwords in the scripts, documents committed to GitHub or server logs. Keeping passwords in secure locations: locally or Jenkins credential vaults.
 # Anti-virus scanning of all incoming data files: <code>ClamAV</code>
 # Minimum password requirement:
