@@ -4,6 +4,14 @@
 * Harden OS
 * Create Linux users
 
+=== Configure automatic updates ===
+# <code>yum install -y yum-cron</code>
+# <code>sudoedit /etc/yum/yum-cron.conf</code>
+# <code>emit_via = email</code>
+# Create an Email integration in [https://neteteam.slack.com/apps/A0F7VRFKN-jenkins-ci NETE Slack] for ERNIE Servers to post to <code>#ernie-notifications</code>
+# <code>email_to = {Slack integration email}</code>
+# <code>systemctl start yum-cron</code>
+
 === Disable Linux Firewall ===
 * [ ] TBD [http://jira.nete.com/browse/PAR-496 PAR-496 Evaluate a need in firewalling]
 * ''Azure can do firewalling via Azure NSG so we don't need <code>firewalld</code> nor <code>iptables</code> firewalls. The hardening script enables <code>iptables</code>/<code>ip6tables</code>, but doesn't do anything with <code>firewalld</code>.''
@@ -194,7 +202,7 @@ export PGDATABASE=ernie
 *** Pattern = <code>(CG|CT|Derwent|FDA|WoS|CaseStudy|ERNIE)+(-[A-Za-z0-9]+)+</code>
 *** Description: <blockquote>A job name must conform to the following convention: "{module: CG|CT|Derwent|FDA|WoS|CaseStudy|ERNIE}[-{branch}]-{do something}[-{option 1}][-{option 2}]". Examples: "CG-update", "CG-mybranch-download-data-GW1". Each word component consists of alphanumerics only. This name pattern can be changed in Configure System.</blockquote>
 *** force existing = on
-* Create an integration in [https://neteteam.slack.com/apps/A0F7VRFKN-jenkins-ci NETE Slack] for <code>#ernie-notifications</code>
+* Create an integration in [https://neteteam.slack.com/apps/A0F7VRFKN-jenkins-ci NETE Slack] for Jenkins to post to <code>#ernie-notifications</code>
 
 === Jenkins jobs ===
 * Create Jenkins jobs
