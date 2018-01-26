@@ -12,7 +12,7 @@
 sudo systemctl stop firewalld
 sudo systemctl disable firewalld
 ```
-* If the project decides to enforce tunneling, Azure firewall (Azure dashboard > [https://portal.azure.com/#resource/subscriptions/c4070ca9-0340-45a8-8037-8b1c47aff36f/resourceGroups/PARDI/providers/Microsoft.Network/networkSecurityGroups/pardidev/overview Network security group] should be used.
+* If the project decides to enforce tunneling, Azure firewall (Azure dashboard > Network security group) should be used.
 
 === Azure CLI ===
 * [ ] TBD
@@ -34,9 +34,9 @@ set -xe
 set -o pipefail
 
 # Set your Azure VM diagnostic parameters correctly below
-resource_group=PARDI
+resource_group=?
 linux_vm=$(hostname)
-diagnostic_storage_account=pardidiag569
+diagnostic_storage_account=?
 azure_subscription_id=c4070ca9-0340-45a8-8037-8b1c47aff36f
 
 # Should login to Azure first before anything else
@@ -105,13 +105,11 @@ This sets up:
 #* [ ] TODO. Check on that. There were root emails with warning messages.
 # Disabled on-access scan
 
-To scan files periodically, create a Jenkins jobs, running e.g. <code>sudo clamscan -i -r /home /pardidata1</code>. This jobs would fail with exit code 1 on any infected files found. Running it under root should ensure no access errors, which trigger exit code 2.
+To scan files periodically, create a Jenkins jobs, running <code>sudo clamscan -i -r /home /erniedev_data1</code>. This jobs would fail with exit code 1 on any infected files found. Running it under root should ensure no access errors, which trigger exit code 2.
 
 For more info, see [https://hostpresto.com/community/tutorials/how-to-install-clamav-on-centos-7/ How to Install ClamAV on CentOS 7].
 
 == Postgres ==
-* Also see [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Linux_Installation Database Recipes]
-
 ==== Installation ====
 1. Install
 ```Bash
@@ -173,7 +171,7 @@ ALTER SYSTEM
 * <code>/etc/profile.d/postgres_defaults.sh</code>:
 ```Bash
 export PGDATA=/var/lib/pgsql/9.6/data
-export PGDATABASE=pardi
+export PGDATABASE=ernie
 ```
 :* ''This makes scripts (which mostly connect to Postgres on the same server) less verbose and more portable between systems. It'd also help a lot if connection parameters ever need to change.''
 :* Users can override these defaults via command line, particularly to connect under their own accounts, e.g <code>>psql -U dk</code>.
@@ -189,14 +187,14 @@ export PGDATABASE=pardi
 ** <code>>sudo /anaconda2/bin/pip install lxml</code>
 
 == Jenkins ==
-* Install Jenkins per [https://github.com/NETESOLUTIONS/tech/wiki/Build-and-Deployment-Recipes#Installation-2 Jenkins recipes] 
+* Install Jenkins per usual Jenkins recipes
 ** Move Jenkins user to the main <code>pardicore</code> group: <code>sudo usermod -g pardicore jenkins</code>
-* Configure Jenkins per [https://github.com/NETESOLUTIONS/tech/wiki/Build-and-Deployment-Recipes#Jenkins Jenkins recipes]
+* Configure Jenkins per usual Jenkins recipes
 ** Naming Strategy 
-*** Pattern = <code>(CG|CT|Derwent|USPTO|FDA|NLM|PIE|SPIRES|WoS|PARDI)+(-[A-Za-z0-9]+)?-(Dev|Prod|NoEnv)(-[A-Za-z0-9]+)+</code>
-*** Description = <code>The job name must conform to the following convention: "A job name must conform to the following convention: "{module: CG|CT|Derwent|USPTO|FDA|NLM|PIE|SPIRES|WoS. If none of the above, use PARDI}[-{branch}]{-target environment: Dev or Prod. Gateway and Reporting servers are part of Prod. If none of the above, use NoEnv}-{do something}[-{option 1}][-{option 2}]". Examples: "SPIRES-Dev-generate-citations", "CG-mybranch-Prod-Gateway-download-data". Each word component consists of alphanumerics only. This name pattern can be changed in Configure System.</code>
+*** Pattern = <code>(CG|CT|Derwent|FDA|WoS|CaseStudy|ERNIE)+(-[A-Za-z0-9]+)+</code>
+*** Description: <blockquote>A job name must conform to the following convention: "{module: CG|CT|Derwent|FDA|WoS|CaseStudy|ERNIE}[-{branch}]-{do something}[-{option 1}][-{option 2}]". Examples: "CG-update", "CG-mybranch-download-data-GW1". Each word component consists of alphanumerics only. This name pattern can be changed in Configure System.</blockquote>
 *** force existing = on
-* Create an integration in [https://neteteam.slack.com/apps/A0F7VRFKN-jenkins-ci NETE Slack] for <code>#pardi-notifications</code>
+* Create an integration in [https://neteteam.slack.com/apps/A0F7VRFKN-jenkins-ci NETE Slack] for <code>#ernie-notifications</code>
 
 === Jenkins jobs ===
 * Create Jenkins jobs
