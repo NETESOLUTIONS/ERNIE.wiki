@@ -110,7 +110,7 @@ To scan files periodically, create a Jenkins jobs, running <code>sudo clamscan -
 For more info, see [https://hostpresto.com/community/tutorials/how-to-install-clamav-on-centos-7/ How to Install ClamAV on CentOS 7].
 
 == Postgres ==
-==== Installation ====
+=== Installation ===
 1. Install
 ```Bash
 sudo yum install https://download.postgresql.org/pub/repos/yum/9.6/redhat/rhel-7-x86_64/pgdg-centos96-9.6-3.noarch.rpm
