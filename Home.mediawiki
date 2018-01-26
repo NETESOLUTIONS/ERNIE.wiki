@@ -2,6 +2,7 @@ Welcome to the ERNIE Wiki!
 
 '''ERNIE (Enhanced Research Network Informatics Environment) SBIR/NIDA project'''
 
+* [[Setup]]
 * [[Operations]]
 * [[Technology Stack and Approach]]
 
