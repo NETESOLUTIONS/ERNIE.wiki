@@ -125,6 +125,7 @@ For more info, see [https://hostpresto.com/community/tutorials/how-to-install-cl
 sudo yum install https://download.postgresql.org/pub/repos/yum/9.6/redhat/rhel-7-x86_64/pgdg-centos96-9.6-3.noarch.rpm
 sudo yum install postgresql96
 sudo yum install postgresql96-server
+sudo yum install postgresql96-contrib
 # TBD
 sudo adduser --system postgres
 # Database cluster = /var/lib/pgsql/9.6/data
