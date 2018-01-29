@@ -35,8 +35,7 @@ sudo yum install -y azure-cli
 * Reference: [https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest Azure CLI]
 
 === Azure Linux Diagnostic Extension ===
-* [ ] TBD
-* [ ] TBD resolve. The procedure below adds Guest metrics to Azure metrics, but metric values are not getting populated.
+* [ ] TBD resolve. [https://serverfault.com/questions/894671/ms-azure-linux-diagnostic-extension-3-0-does-not-post-metrics-to-azure The procedure below adds Guest metrics to Azure metrics, but metric values are not getting populated].
 Execute the following script under <code>sudo</code>:
 ```Bash
 #!/usr/bin/env bash
