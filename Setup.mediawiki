@@ -5,6 +5,7 @@
 * Create Linux users
 
 === Configure automatic updates ===
+* [ ] TBD. This might be not [https://access.redhat.com/discussions/1238193 advisable].
 # <code>yum install -y yum-cron</code>
 # <code>sudoedit /etc/yum/yum-cron.conf</code>
 # <code>emit_via = email</code>
