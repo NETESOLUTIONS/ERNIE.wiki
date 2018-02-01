@@ -35,11 +35,13 @@ The servers are accessible over the Internet using SSH keys and two-factor authe
 # Automatic updates of all installed OS/app <code>yum</code> packages
 # Avoiding passwords in the scripts, documents committed to GitHub or server logs. Keeping passwords in secure locations: locally or Jenkins credential vaults.
 # Anti-virus scanning of all incoming data files: <code>ClamAV</code>
-# Minimum password requirement:
-#* Length >= 6
+# Hardened password policy:
+#* Length >= 9
 #* At least 1 digit
 #* At least 1 uppercase letter
-#* Could not be based on a single dictionary word
+#* At least 1 lowercase letter
+#* At least 1 other character
+#* Dictionary and other quality checks (see <code>>man pam_pwquality</code>).
 
 == Backup ==
 === Azure VMs ===
