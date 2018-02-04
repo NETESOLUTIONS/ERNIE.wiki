@@ -200,6 +200,7 @@ export PGDATABASE=ernie
 * Install Jenkins per usual Jenkins recipes
 ** Move Jenkins user to the main <code>pardicore</code> group: <code>sudo usermod -g pardicore jenkins</code>
 * Configure Jenkins per usual Jenkins recipes
+** Configure Global Security > Enable security, Security Realm = Jenkins’ own user database
 ** Naming Strategy 
 *** Pattern = <code>(CG|CT|Derwent|FDA|WoS|CaseStudy|ERNIE)+(-[A-Za-z0-9]+)+</code>
 *** Description: <blockquote>A job name must conform to the following convention: "{module: CG|CT|Derwent|FDA|WoS|CaseStudy|ERNIE}[-{branch}]-{do something}[-{option 1}][-{option 2}]". Examples: "CG-update", "CG-mybranch-download-data-GW1". Each word component consists of alphanumerics only. This name pattern can be changed in Configure System.</blockquote>
