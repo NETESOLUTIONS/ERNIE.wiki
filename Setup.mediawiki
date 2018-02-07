@@ -25,7 +25,6 @@ sudo systemctl disable firewalld
 * If the project decides to enforce tunneling, Azure firewall (Azure dashboard > Network security group) should be used.
 
 === Azure CLI ===
-* [ ] TBD
 ```Bash
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
 sudo sh -c 'echo -e "[azure-cli]\nname=Azure CLI\nbaseurl=https://packages.microsoft.com/yumrepos/azure-cli\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/azure-cli.repo'
@@ -35,17 +34,38 @@ sudo yum install -y azure-cli
 * Reference: [https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest Azure CLI]
 
 === Azure Linux Diagnostic Extension ===
-* [ ] TBD resolve. [https://serverfault.com/questions/894671/ms-azure-linux-diagnostic-extension-3-0-does-not-post-metrics-to-azure The procedure below adds Guest metrics to Azure metrics, but metric values are not getting populated].
-Execute the following script under <code>sudo</code>:
+==== Generate a SAS token ====
+As of this writing, [https://serverfault.com/questions/894671/ms-azure-linux-diagnostic-extension-3-0-does-not-post-metrics-to-azure this works correctly only in Azure Power Shell] on Windows. This could be done on your own machine.
+* Install Azure PowerShell from an admin PowerShell prompt:
+```PowerShell
+# Install the Azure Resource Manager modules from the PowerShell Gallery
+Install-Module AzureRM -AllowClobber
+```
+* Run the script:
+```PowerShell
+$resourceGroup = "ERNIE"
+$storageAccountName = "erniediag759"
+Login-AzureRmAccount
+$storageAccount = Get-AzureRmStorageAccount -ResourceGroupName $resourceGroup -Name $storageAccountName 
+$ctx = $storageAccount.Context
+$accountSAS = New-AzureStorageAccountSASToken -Service Blob,File,Table,Queue -ResourceType Service,Container,Object -Permission "racwdlup" -Context $ctx
+echo "Generated SAS token:"
+echo $accountSAS
+```
+
+* Reference: [https://docs.microsoft.com/en-us/powershell/azure/install-azurerm-ps?view=azurermps-5.2.0 Install and configure Azure PowerShell]
+
+==== Install ====
+Plug in the SAS token and execute the following script under <code>sudo</code> on a monitored server:
 ```Bash
 #!/usr/bin/env bash
 set -xe
 set -o pipefail
 
 # Set your Azure VM diagnostic parameters correctly below
-resource_group=?
+resource_group=ERNIE
 linux_vm=$(hostname)
-diagnostic_storage_account=?
+diagnostic_storage_account=erniediag759
 azure_subscription_id=c4070ca9-0340-45a8-8037-8b1c47aff36f
 
 # Should login to Azure first before anything else
@@ -62,9 +82,8 @@ my_vm_resource_id=$(az vm show -g $resource_group -n $linux_vm --query "id" -o t
 sed -i "s#__DIAGNOSTIC_STORAGE_ACCOUNT__#$diagnostic_storage_account#g" portal_public_settings.json
 sed -i "s#__VM_RESOURCE_ID__#$my_vm_resource_id#g" portal_public_settings.json
 
-# Build the protected settings (storage account SAS token)
-my_diagnostic_storage_account_sastoken=$(az storage account generate-sas --account-name $diagnostic_storage_account \
-  --expiry 9999-12-31T23:59Z --permissions wlacu --resource-types co --services bt -o tsv)
+# Build the protected settings using the storage account SAS token
+my_diagnostic_storage_account_sastoken='{SAS token}'
 my_lad_protected_settings="{'storageAccountName': '$diagnostic_storage_account', 'storageAccountSasToken': '$my_diagnostic_storage_account_sastoken'}"
 
 # Finally, tell Azure to install and enable the extension
