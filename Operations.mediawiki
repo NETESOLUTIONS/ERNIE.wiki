@@ -12,8 +12,10 @@
 ==== Servers ====
 # ETL/Postgres DB server: <code>[xxxx].azure.com</code> (obtain the actual name from a team member).
 #* Azure Standard D8s v3: 8 VCPUs, 32 GB RAM
+#* 8 x 1 TB disks + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
 # Solr server: <code>[xxxx].azure.com</code>
 #* Azure Standard DS4: 8 VCPUs, 28 GB RAM
+#* 1 TB disk + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
 
 * CentOS Linux release 7.4.1708 (Core)
 
