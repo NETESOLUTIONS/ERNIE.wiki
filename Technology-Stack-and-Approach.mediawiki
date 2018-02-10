@@ -18,6 +18,10 @@ See the entire technical stack below along with the reasoning behind choosing pa
 * [ ] TODO. Anti-virus: <code>ClamAV</code>
 
 === Tools and Infrastructure ===
+* Cloud hosting: Microsoft Azure
+* Monitoring
+** [ ] TBD. Server resources and performance: Azure Linux Diagnostic Extension
+** Service heartbeat and automatic restarts: monit
 * Version Control: Git
 * Continuous Integration: Jenkins
 * Tickets: JIRA
