@@ -4,20 +4,19 @@
 
 See the entire technical stack below along with the reasoning behind choosing particular components in ''italics''. Unless specified, all software is Free and/or Open Source.
 
-=== DB ===
+== DB ==
 * Postgres DB: PostgreSQL 9.6.x on CentOS Linux 7.3.x
 ** ''HBase HDInsight cluster as an alternative is not beneficial.''
 
-=== Search Server ===
+== Search Server ==
 * Apache Solr 7.1.0 on CentOS Linux 7.3.x
 
 === ETL ===
 * CentOS Linux 7.3.1611
 * Python 2.7, Anaconda2
 ** ''More flexibility than provided by specialized ETL tools, e.g. Pentaho Community Edition ETL. Community edition has significant limitations.''
-* [ ] TODO. Anti-virus: <code>ClamAV</code>
 
-=== Tools and Infrastructure ===
+== Tools and Infrastructure ==
 * Cloud hosting: Microsoft Azure
 * Monitoring
 ** [ ] TBD. Server resources and performance: Azure Linux Diagnostic Extension
@@ -25,10 +24,11 @@ See the entire technical stack below along with the reasoning behind choosing pa
 * Version Control: Git
 * Continuous Integration: Jenkins
 * Tickets: JIRA
-* Automated Testing: George will develop queries to be tested using Jenkins and TAP. 
+* [ ] TODO. Automated Testing: George will develop queries to be tested using Jenkins and TAP. 
 ** [http://pgtap.org pgTap]
 ** [http://use.perl.org/use.perl.org/_jdavidb/journal/30641.html PL/SQL TAP]
 ** [https://wiki.jenkins.io/display/JENKINS/TAP+Plugin Jenkins TAP Plugin]
+* Anti-virus: <code>ClamAV</code>
 
 == Documentation ==
 * [http://wokinfo.com/wok-ws-docs Web of Science Web Services]
