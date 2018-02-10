@@ -24,6 +24,23 @@ sudo systemctl disable firewalld
 ```
 * If the project decides to enforce tunneling, Azure firewall (Azure dashboard > Network security group) should be used.
 
+=== monit ===
+* <code>>sudo yum install monit</code>
+* Customize [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monitrc /etc/monitrc]
+** Set mail alerts to go to Slack
+** Set server resource taxing alerts:
+```
+check system $HOST
+  if loadavg (1min) > 4 then alert
+  if loadavg (5min) > 2 then alert
+  if cpu usage > 95% for 10 cycles then alert
+  if memory usage > 75% then alert
+  if swap usage > 25% then alert
+```
+* Set service alerts in <code>/etc/monit.d/</code> for
+*# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/postgres-9.6.conf Postgres]
+*# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/jenkins.conf Jenkins]
+
 === Azure CLI ===
 ```Bash
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
