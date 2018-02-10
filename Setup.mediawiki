@@ -40,7 +40,6 @@ check system $HOST
 * Set service alerts in <code>/etc/monit.d/</code> for
 *# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/postgres-9.6.conf Postgres]
 *# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/jenkins.conf Jenkins]
-* <code>>sudo chmod go-r /etc/monitrc</code>
 * <code>>sudo systemctl start monit</code>
 
 To check monit status, use <code>>sudo monit status</code>.
