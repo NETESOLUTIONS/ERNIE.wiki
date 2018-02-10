@@ -26,7 +26,7 @@ sudo systemctl disable firewalld
 
 === monit ===
 * <code>>sudo yum install monit</code>
-* Customize [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monitrc /etc/monitrc]
+* Customize [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monitrc /etc/monitrc]. This file should be owned by <code>root</code>: when doing <code>>sudo cp</code> make sure to omit <code>-p</code>.
 ** Set mail alerts to go to Slack
 ** Set server resource taxing alerts:
 ```
@@ -40,6 +40,7 @@ check system $HOST
 * Set service alerts in <code>/etc/monit.d/</code> for
 *# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/postgres-9.6.conf Postgres]
 *# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/jenkins.conf Jenkins]
+* <code>>sudo chmod go-r /etc/monitrc</code>
 * <code>>sudo systemctl start monit</code>
 
 === Azure CLI ===
