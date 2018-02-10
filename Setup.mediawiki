@@ -43,6 +43,8 @@ check system $HOST
 * <code>>sudo chmod go-r /etc/monitrc</code>
 * <code>>sudo systemctl start monit</code>
 
+To check monit status, use <code>>sudo monit status</code>.
+
 === Azure CLI ===
 ```Bash
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
