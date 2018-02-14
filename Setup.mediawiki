@@ -54,7 +54,7 @@ sudo yum install -y azure-cli
 * Reference: [https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest Azure CLI]
 
 === Azure Linux Diagnostic Extension ===
-* [ ] TBD. [https://serverfault.com/questions/894671/ms-azure-linux-diagnostic-extension-3-0-does-not-post-metrics-to-azure/ This is currently not working]
+* [ ] TBD. [https://serverfault.com/questions/894671/ms-azure-linux-diagnostic-extension-3-0-does-not-post-metrics-to-azure/ This is currently not working on either of ERNIE servers]
 ==== Generate a SAS token ====
 As of this writing, [https://serverfault.com/questions/894671/ms-azure-linux-diagnostic-extension-3-0-does-not-post-metrics-to-azure this works correctly only in Azure Power Shell] on Windows. This could be done on your own machine.
 * Install Azure PowerShell from an admin PowerShell prompt:
