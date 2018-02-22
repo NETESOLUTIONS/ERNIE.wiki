@@ -29,6 +29,10 @@ The servers are accessible over the Internet using SSH keys and two-factor authe
 #* Then you should be prompted for "Verification code". Enter code from Google Authenticator.
 # From now on you can connect as usual: <code>>ssh {user}@[xxxx].[yyyy].[zzzz].azure.com</code>.
 
+== Procedures ==
+=== monit ===
+* Update: <code>>sudo yum update -y monit</code>
+
 == Security Practices ==
 # Two-Factor Authentication with Google Authenticator
 # Hardening Linux servers
