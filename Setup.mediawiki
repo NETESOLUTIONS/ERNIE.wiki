@@ -9,7 +9,7 @@
 === Setup Linux ===
 * Open port 22 on Azure firewall
 * Harden OS
-* Create Linux users
+* Create Linux users and add them to the <code>wheel</code> group for <code>sudo</code>: <code>>sudo adduser -g erniecore -G wheel {user}</code>
 
 === Google 2FA ===
 * <code>>sudo yum install -y google-authenticator</code>
