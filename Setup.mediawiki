@@ -1,5 +1,10 @@
+== Azure ==
+* Create the <code>ERNIE</code> Azure Resource Group
+* Create the <code>ernie1-nsg</code> Azure Network Security Group
+* Open port 22 only on the Azure firewall in the Network Security Group settings
+
 == Linux VM ==
-=== Create Azure VMs for each server ===
+=== Create Azure VM ===
 # Create a resource
 # Pick <code>CentOS 7.4</code> from RogueWave
 # Select an appropriate server model
@@ -8,7 +13,7 @@
 
 === Setup Linux ===
 * Harden OS
-* Create Linux users and add them to the <code>wheel</code> group for <code>sudo</code>: <code>>sudo adduser -g erniecore -G wheel {user}</code>
+* Create all Linux users and add core team users to the <code>wheel</code> group for <code>sudo</code>: <code>>sudo adduser -g erniecore -G wheel {user}</code>
 
 === Google 2FA ===
 * <code>>sudo yum install -y google-authenticator</code>
