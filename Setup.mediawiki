@@ -7,7 +7,6 @@
 # Create a public IP and assign it to a network adapter
 
 === Setup Linux ===
-* Open port 22 on Azure firewall
 * Harden OS
 * Create Linux users and add them to the <code>wheel</code> group for <code>sudo</code>: <code>>sudo adduser -g erniecore -G wheel {user}</code>
 
