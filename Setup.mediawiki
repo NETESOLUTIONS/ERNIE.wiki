@@ -1,5 +1,12 @@
 == Linux VM ==
-* Create an Azure VM
+=== Create Azure VMs for each server ===
+# Create a resource
+# Pick <code>CentOS 7.4</code> from RogueWave
+# Select an appropriate server model
+# Assign a VM to the <code>ERNIE</code> resource group and the <code>ernie1-nsg</code> NSG
+# Create a public IP and assign it to a network adapter
+
+=== Setup Linux ===
 * Open port 22 on Azure firewall
 * Harden OS
 * Create Linux users
