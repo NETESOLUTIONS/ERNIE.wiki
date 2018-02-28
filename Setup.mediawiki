@@ -266,7 +266,8 @@ export PGDATABASE=ernie
 * Use Slack integration tokens from the integration created in Slack
 
 == Slack Integrations ==
+For the <code>#ernie-notifications</code> channel:
 # Create email integration for [[Setup#monit|monit]]
 # Create email integration for [[Setup#Jenkins|Jenkins]]
-# GitHub: install GitHub app. In #ernie-notifications channel: <code>/github subscribe NETESOLUTIONS/ERNIE</code>
+# GitHub: install GitHub app. In the channel: <code>/github subscribe NETESOLUTIONS/ERNIE</code>
 # [ ] TBD. Jira.
