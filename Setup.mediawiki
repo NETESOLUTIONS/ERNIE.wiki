@@ -264,3 +264,9 @@ export PGDATABASE=ernie
 === Jenkins jobs ===
 * Create Jenkins jobs
 * Use Slack integration tokens from the integration created in Slack
+
+== Slack Integrations ==
+# Create email integration for [[Setup#monit|monit]]
+# Create email integration for [[Setup#Jenkins|Jenkins]]
+# GitHub: install GitHub app. In #ernie-notifications channel: <code>/github subscribe NETESOLUTIONS/ERNIE</code>
+# [ ] TBD. Jira.
