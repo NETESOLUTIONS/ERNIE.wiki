@@ -267,7 +267,7 @@ export PGDATABASE=ernie
 
 == Slack Integrations ==
 For the <code>#ernie-notifications</code> channel:
+# [https://neteteam.slack.com/apps/A0F7VRFKN-jenkins-ci Create a Jenkins integration]
 # [https://neteteam.slack.com/apps/A0F81496D-email Create an email integration] for [[Setup#monit|monit]]
-# [https://neteteam.slack.com/apps/A0F81496D-email Create an email integration] for [[Setup#Jenkins|Jenkins]]
-# Add GitHub app. In the channel: <code>/github subscribe NETESOLUTIONS/ERNIE</code>
-# [ ] TBD. Jira.
+# Add [https://neteteam.slack.com/apps/A8GBNUWU8-github GitHub Slack app]. In the channel: <code>/github subscribe NETESOLUTIONS/ERNIE</code>
+# [ ] TBD set up and document. JIRA integrations.
