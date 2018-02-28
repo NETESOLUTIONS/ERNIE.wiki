@@ -39,16 +39,16 @@ The servers are accessible over the Internet using SSH keys and two-factor authe
 ==== SSH access between servers ==== 
 If you need to SSH between servers you need to set this up because Google Authenticator and PAM are set up to only allow public key and time code verifications, so in order to login with the established setup, the SSH keys need to be traded beforehand.
 
-Option 1. Generate new keys on each client server. You would be prompted for a key passphrase for each SSH login.
-# Generate new SSH public/private keys on a client server
-# Copy-paste your public key from <code>~/.ssh/id_rsa.pub</code> to <code>~/.ssh/authorized_keys</code> on the target server
-
-Option 2. Install existing SSH private key on each client server. You would be prompted for a key passphrase for each SSH login.
+Option 1. Install an existing SSH private key on each client server. You would be prompted for a key passphrase for each SSH login.
 # Copy your existing (local) SSH private key to a client server: ~/.ssh/id_rsa
 # ~> chmod go-rw ~/.ssh/id_rsa*
 # ~> ssh-agent | grep -F SSH_AUTH_SOCK >/tmp/export_ssh_auth_sock.sh
 # ~> . /tmp/export_ssh_auth_sock.sh
 # ~> ssh-add
+
+Option 2. Generate new keys on each client server and manually add public keys on each target server. You would be prompted for a key passphrase for each SSH login.
+# Generate new SSH public/private keys on a client server
+# Copy-paste your public key from <code>~/.ssh/id_rsa.pub</code> to <code>~/.ssh/authorized_keys</code> on the target server
 
 == Procedures ==
 === monit ===
