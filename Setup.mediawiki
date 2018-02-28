@@ -17,7 +17,6 @@
 
 === Google 2FA ===
 * <code>>sudo yum install -y google-authenticator</code>
-* Each user has to run: <code>></code>, answer the questions as follows: <code>y-y-y-n-y</code> and scan the generated QR code with Authenticator mobile app by Google.
 
 === Configure automatic updates ===
 * [ ] TBD. This might be not [https://access.redhat.com/discussions/1238193 advisable].
