@@ -50,35 +50,6 @@ Option 2. Generate new keys on each client server and manually add public keys o
 # Generate new SSH public/private keys on a client server
 # Copy-paste your public key from <code>~/.ssh/id_rsa.pub</code> to <code>~/.ssh/authorized_keys</code> on the target server
 
-== Procedures ==
-=== monit ===
-* Update: <code>~> sudo yum update -y monit</code>
-
-=== User Provisioning ===
-# Create a Linux user on <code>ernie1</code>: <code>~> sudo adduser -g ernieusers -c "$(export TZ=America/New_York; date '+Created on %F at %Hh%Mm%Ss %Z')" {user}</code>
-# Set an initial password: <code>~> sudo passwd {user}</code>
-# Generate a Google Authenticator key: <code>~> sudo -u {user} google-authenticator</code>
-#* Answer prompts with <code>y-y-y-n-y</code>
-#** [ ] TODO. Translate this into <code>google-authenticator</code> options.
-# Create a Postgres user: <code>psql -c 'CREATE USER {user};'</code>
-# Send password and all Google 2FA attributes to the user along with SSH Tunnel Manager config and instructions on how to tunnel to Postgres
-
-== Security Practices ==
-# Two-Factor Authentication with Google Authenticator
-# Hardening Linux servers
-#* Authorization policy locks the account on the fifth attempt for 15 minutes (set in <code>/etc/pam.d/system-auth</code>)
-# Firewalling using [https://portal.azure.com/#resource/subscriptions/efbef82a-58a0-4853-bad2-3bdc1236ec8f/resourceGroups/ERNIE/providers/Microsoft.Network/networkSecurityGroups/ernie1-nsg/overview Azure Network Security Group (NSG) firewall]: opening only port 22 (SSH) for inbound traffic.
-# Automatic updates of all installed OS/app <code>yum</code> packages
-# Avoiding passwords in the scripts, documents committed to GitHub or server logs. Keeping passwords in secure locations: locally or Jenkins credential vaults.
-# Anti-virus scanning of all incoming data files: <code>ClamAV</code>
-# Hardened password policy:
-#* Length >= 9
-#* At least 1 digit
-#* At least 1 uppercase letter
-#* At least 1 lowercase letter
-#* At least 1 other character
-#* Dictionary and other quality checks (see <code>~> man pam_pwquality</code>).
-
 == Backup ==
 === Azure VMs ===
 Backup using Azure Recovery Vault is set up for all VMs with the following policy:
