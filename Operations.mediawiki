@@ -54,6 +54,15 @@ Option 2. Generate new keys on each client server and manually add public keys o
 === monit ===
 * Update: <code>~> sudo yum update -y monit</code>
 
+=== User Provisioning ===
+# Create a Linux user on <code>ernie1</code>: <code>~> sudo adduser -g ernieusers -c "$(export TZ=America/New_York; date '+Created on %F at %Hh%Mm%Ss %Z')" {user}</code>
+# Set the initial password: <code>~> sudo passwd {user}</code>
+# Generate Google Authenticator key: <code>~> sudo -u {user} google-authenticator</code>
+#* Answer prompts with <code>y-y-y-n-y</code>
+#** [ ] TODO. Translate this into <code>google-authenticator</code> options.
+# Create a Postgres user: <code>psql -c 'CREATE USER {user};'</code>
+# Send password and all Google 2FA attributes to the user along with SSH Tunnel Manager config and instructions on how to tunnel to Postgres
+
 == Security Practices ==
 # Two-Factor Authentication with Google Authenticator
 # Hardening Linux servers
