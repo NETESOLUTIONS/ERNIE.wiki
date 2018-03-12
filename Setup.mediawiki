@@ -128,6 +128,23 @@ az vm extension set --publisher Microsoft.Azure.Diagnostics --name LinuxDiagnost
 ```
 * Reference: [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/diagnostic-extension Use Linux Diagnostic Extension to monitor metrics and logs]
 
+== SSH key login ==
+Once Google 2FA is set up to authenticate you on a server, install SSH keys, so that the password login is bypassed. Without keys, SSH would error out with "Permission denied (publickey).".  The problem happens because Google Authenticator and PAM are set up to only allow public key and time code verifications, so in order to log in, the SSH keys need to be traded beforehand.
+
+* On a client machine:
+# Generate keys for the client user
+# Copy the public key file ~/.ssh/id_rsa.pub to the target server under a user account that has access
+
+* On a target server:
+# <code>~> mkdir ~/.ssh</code>
+# <code>~> chmod go-rwx ~/.ssh</code>
+# Using the copied key: <code>~> cat id_rsa.pub >>.ssh/authorized_keys</code>
+# [ ] TBD do wee need this? <code>sudoedit /etc/ssh/sshd_config</code>, add the following and restart <code>sshd</code>:
+```
+Match Address {client IP}
+       AuthenticationMethods publickey
+```
+
 == Utilities ==
 * GNU Parallel: <code>>sudo yum install -y parallel</code>
 
