@@ -129,7 +129,7 @@ az vm extension set --publisher Microsoft.Azure.Diagnostics --name LinuxDiagnost
 * Reference: [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/diagnostic-extension Use Linux Diagnostic Extension to monitor metrics and logs]
 
 == SSH key login ==
-Once Google 2FA is set up to authenticate you on a server, install SSH keys, so that the password login is bypassed. Without keys, SSH would error out with "Permission denied (publickey).".  The problem happens because Google Authenticator and PAM are set up to only allow public key and time code verifications, so in order to log in, the SSH keys need to be traded beforehand.
+Once Google 2FA is set up to authenticate you on a server, install SSH keys, so that the password login is bypassed. You'd also need this to resolve the "Permission denied (publickey)." SSH login error.  The problem happens because Google Authenticator and PAM are set up to only allow public key and 2FA authentication, so in order to log in, the SSH keys need to be traded beforehand.
 
 * On a client machine:
 # Generate keys for the client user
