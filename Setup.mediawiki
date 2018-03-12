@@ -133,7 +133,7 @@ Once Google 2FA is set up to authenticate you on a server, install SSH keys, so 
 
 * On a client machine:
 # Generate keys for the client user
-# Copy the public key file ~/.ssh/id_rsa.pub to the target server under a user account that has access
+# Copy the public key file <code>~/.ssh/id_rsa.pub</code> to the target server under a user account that has access
 
 * On a target server:
 # <code>~> mkdir ~/.ssh</code>
