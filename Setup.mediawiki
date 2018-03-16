@@ -258,6 +258,9 @@ export PGDATABASE=ernie
 :* Users can override these defaults via command line, particularly to connect under their own accounts, e.g <code>>psql -U dk</code>.
 * For Jenkins-executed local scripts these could be set on the fly in Manage Jenkins > Configure System > Global properties > Environment variables.
 
+== Neo4j ==
+* Install Neo4j on a separate server per [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Installation Neo4j recipes]
+
 == Python ==
 * Install [https://docs.anaconda.com/anaconda/install/linux.html Anaconda2 distribution]
 * Install modules:
