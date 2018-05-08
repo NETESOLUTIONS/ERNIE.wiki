@@ -4,6 +4,7 @@
 * Legend:[[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram%20Legend.png]]
 
 == Environment ==
+* [https://netesolutions.github.io/ERNIE/ Public website] (GitHub Pages)
 * Hosting at Microsoft Azure ([https://portal.azure.com/#blade/HubsExtension/ResourceMenuBlade/overview/id/%2Fsubscriptions%2Fefbef82a-58a0-4853-bad2-3bdc1236ec8f NETE Azure Pay-As-You-Go subscription])
 * [https://portal.azure.com Azure Dashboard]
 * [http://storageexplorer.com Microsoft Azure Storage Explorer application]
