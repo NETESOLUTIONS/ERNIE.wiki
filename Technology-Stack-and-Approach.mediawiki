@@ -4,19 +4,18 @@
 
 See the entire technical stack below along with the reasoning behind choosing particular components in ''italics''. Unless specified, all software is Free and/or Open Source.
 
-== DB ==
-* Postgres DB: PostgreSQL 9.6.x
+== DBMSes ==
+* RDBMS: PostgreSQL 9.6.x
 ** ''HBase HDInsight cluster as an alternative is not beneficial.''
-
-== Search Server ==
-* Apache Solr 7.1.0 on CentOS Linux 7.3.x
+* Graph DB: Neo4j v3.4.x
+* Search Index DB: Apache Solr 7.1.0 on CentOS Linux 7.3.x
 
 === ETL ===
-* CentOS Linux 7.4
 * Python 2.7 (Anaconda2 distribution)
 ** ''More flexibility than provided by specialized ETL tools, e.g. Pentaho Community Edition ETL. Community edition has significant limitations.''
 
 == Tools and Infrastructure ==
+* OS: CentOS Linux 7.4
 * Cloud hosting: Microsoft Azure
 * Monitoring
 ** [ ] TBD. Server resources and performance: Azure Linux Diagnostic Extension
