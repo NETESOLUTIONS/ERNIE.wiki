@@ -13,10 +13,10 @@
 
 === Setup Linux ===
 * Harden OS
-* Create all Linux users and add core team users to the <code>wheel</code> group for <code>sudo</code>: <code>>sudo adduser -g erniecore -G wheel {user}</code>
+* Create all Linux users and add core team users to the <code>wheel</code> group for <code>sudo</code>: <code>sudo adduser -g erniecore -G wheel {user}</code>
 
 === Google 2FA ===
-* <code>>sudo yum install -y google-authenticator</code>
+* <code>sudo yum install -y google-authenticator</code>
 
 === Configure automatic updates ===
 * [ ] TBD. This might be not [https://access.redhat.com/discussions/1238193 advisable].
