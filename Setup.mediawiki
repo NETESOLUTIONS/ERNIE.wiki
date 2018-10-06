@@ -238,16 +238,6 @@ CREATE DATABASE {main DB} OWNER {user};
 
 * Make sure that the Postgres service user which was set up above (<code>postgres</code>) can read and write to the parent and the actual tablespace directories.
 
-* Create tablespaces for data and temp area.
-
-* Set default tablespaces:
-```SQL
-ALTER DATABASE {db} SET TABLESPACE data1;
-
-ALTER SYSTEM
-   SET temp_tablespaces = temp;
-```
-
 === Default client parameters ===
 * <code>/etc/profile.d/postgres_defaults.sh</code>:
 ```Bash
@@ -257,6 +247,14 @@ export PGDATABASE=ernie
 :* ''This makes scripts (which mostly connect to Postgres on the same server) less verbose and more portable between systems. It'd also help a lot if connection parameters ever need to change.''
 :* Users can override these defaults via command line, particularly to connect under their own accounts, e.g <code>>psql -U dk</code>.
 * For Jenkins-executed local scripts these could be set on the fly in Manage Jenkins > Configure System > Global properties > Environment variables.
+
+=== Tablespaces ===
+Create tablespaces:
+# <code>{module}_tbs</code> per each module
+# <code>index_tbs</code> for all indexes
+# <code>history_tbs</code> for history tables
+# <code>temp_tbs</code> for the Postgres <code>temp_tablespace</code> and for all staging tables
+# <code>user_tbs</code> for the Postgres <code>default_tablespace</code> and for all non-public (user) objects
 
 == Neo4j ==
 * Install Neo4j on a separate server per [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Installation Neo4j recipes]
