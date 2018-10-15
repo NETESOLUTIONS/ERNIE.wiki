@@ -19,7 +19,7 @@ See the entire technical stack below along with the reasoning behind choosing pa
 
 === API ===
 * GraphQL
-* Python
+* Python 2
 ** Web server: Flask 
 ** GraphQL service: flask_graphql + graphene + graphene_sqlalchemy
 ** ORM: SQLAlchemy
