@@ -14,8 +14,8 @@ See the entire technical stack below along with the reasoning behind choosing pa
 * Python 3 (Anaconda3 distribution)
 ** New code should use Python 3
 ** Updated modules should be upgraded to Python 3 and tested
+** ''More flexibility than provided by specialized ETL tools, e.g. Pentaho Community Edition ETL. Community edition has significant limitations. However, other specialized ETL tools could be evaluated for potential use.''
 * Legacy: Python 2.7 (Anaconda2 distribution)
-** ''More flexibility than provided by specialized ETL tools, e.g. Pentaho Community Edition ETL. Community edition has significant limitations.''
 
 === API ===
 * GraphQL
