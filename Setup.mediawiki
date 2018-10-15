@@ -262,11 +262,14 @@ Create tablespaces:
 == Python ==
 * Install [https://docs.anaconda.com/anaconda/install/linux.html Anaconda2 distribution]
 * Install modules:
-** <code>>sudo /anaconda2/bin/pip install psycopg2</code>
-** <code>>sudo /anaconda2/bin/pip install cx_Oracle</code>
+** <code>sudo /anaconda2/bin/pip install psycopg2</code>
+** <code>sudo /anaconda2/bin/pip install cx_Oracle</code>
 *** (Dev, Prod, Prod Reporting) Download and install [http://www.oracle.com/technetwork/topics/linuxx86-64soft-092277.html Oracle instant client (Basic Lite) RPM]. Set <code>LD_LIBRARY_PATH=:/usr/lib/oracle/12.1/client64/lib</code> in the environment. For Jenkins, this needs to be done in Manage Jenkins > Configure System > Global properties > Environment variables.
 **** [ ] TODO. How is it actually configured in Prod and Prod Reporting?
-** <code>>sudo /anaconda2/bin/pip install lxml</code>
+** <code>sudo /anaconda2/bin/pip install lxml</code>
+** <code>sudo /anaconda2/bin/pip install inflect</code>
+** <code>sudo /anaconda2/bin/pip install graphene_sqlalchemy</code>
+** <code>sudo /anaconda2/bin/pip install Flask-GraphQL</code>
 
 == Jenkins ==
 * Install Jenkins per usual Jenkins recipes
