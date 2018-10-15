@@ -8,14 +8,14 @@
 * Hosting at Microsoft Azure ([https://portal.azure.com/#blade/HubsExtension/ResourceMenuBlade/overview/id/%2Fsubscriptions%2Fefbef82a-58a0-4853-bad2-3bdc1236ec8f NETE Azure Pay-As-You-Go subscription])
 * [https://portal.azure.com Azure Dashboard]
 * [http://storageexplorer.com Microsoft Azure Storage Explorer application]
-* ERNIE has a single environment
+* ERNIE has a single Dev/Prod environment
+* Access to all servers is limited to SSH (port 22). Other ports can be accessed over [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Config/SSH%20Tunnel%20Manager SSH tunnels].
 
 === Servers ===
 Obtain server DNS names from a team member.
 * OS: CentOS Linux release 7.4.1708 (Core)
 
-# [http://localhost:58081/ ERNIE Jenkins (tunneled)]
-# ERNIE ETL/Postgres DB server
+# ERNIE Dev/Prod server
 #* Azure Standard D8s v3: 8 VCPUs, 32 GB RAM
 #* 8 x 1 TB disks + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
 # ERNIE Solr server
@@ -27,16 +27,16 @@ Obtain server DNS names from a team member.
 
 === SSH access ===
 The servers are accessible over the Internet using SSH keys and two-factor authentication with Google Authenticator. Here are the steps to get access:
-# Generate SSH keys, if you don't have them: <code>~> ssh-keygen -t rsa -b 2048 -C "{your_email}@nete.com"</code>
+# Generate SSH keys, if you don't have them: <code>ssh-keygen -t rsa -b 2048 -C "{your_email}@nete.com"</code>
 # Have your Linux account created.
 # Give your public key (<code>~/.ssh/id_rsa.pub</code>) to a team member to add on the server to <code>~/.ssh/authorized_keys</code>
 # Have a team member generate your Google Authenticator key. 
-#* Under your account run: <code>~> google-authenticator</code>, answer the questions as follows: <code>y-y-y-n-y</code>. The generated QR code could be scanned with Authenticator mobile app by Google to install the key.
+#* Under your account run: <code>google-authenticator</code>, answer the questions as follows: <code>y-y-y-n-y</code>. The generated QR code could be scanned with Authenticator mobile app by Google to install the key.
 # Install Authenticator mobile app (by Google) and add a Time Based account using that key.
-# <code>~> ssh -i ~/.ssh/id_rsa {user}@{server}</code>.
+# <code>ssh -i ~/.ssh/id_rsa {user}@{server}</code>.
 #* You should be first prompted for the SSH key passphrase (which could be stored in Mac keychain).
 #* Then you should be prompted for "Verification code". Enter code from Google Authenticator.
-# From now on you can connect as usual: <code>~> ssh {user}@{server}</code>.
+# From now on you can connect as usual: <code>ssh {user}@{server}</code>.
 
 ==== SSH access between servers ==== 
 If you need to SSH between servers you need to set this up because Google Authenticator and PAM are set up to only allow public key and time code verifications, so in order to login with the established setup, the SSH keys need to be traded beforehand.
@@ -61,6 +61,7 @@ Backup using Azure Recovery Vault is set up for all VMs with the following polic
 * Retention of monthly backup point: Retain backup taken every month on 1 at 3:00 AM for 6 Month(s)
 
 == Jenkins ==
+* [http://localhost:58081/ ERNIE Jenkins (tunneled)]
 === Upgrade ===
 Upgrade manually after you see an upgrade notification message in Jenkins UI:
 ```Bash
