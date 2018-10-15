@@ -9,7 +9,7 @@
 * [https://portal.azure.com Azure Dashboard]
 * [http://storageexplorer.com Microsoft Azure Storage Explorer application]
 * ERNIE has a single Dev/Prod environment
-* Access to all servers is limited to SSH (port 22). Other ports can be accessed over [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Config/SSH%20Tunnel%20Manager SSH tunnels].
+* Access to all servers is limited to SSH (port 22). Services running on other ports can be accessed over [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Config/SSH%20Tunnel%20Manager SSH tunnels].
 
 === Servers ===
 Obtain server DNS names from a team member.
