@@ -5,24 +5,36 @@
 See the entire technical stack below along with the reasoning behind choosing particular components in ''italics''. Unless specified, all software is Free and/or Open Source.
 
 == DBMSes ==
-* RDBMS: PostgreSQL 9.6.x
+* RDBMS: [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes PostgreSQL] 9.6.x
 ** ''HBase HDInsight cluster as an alternative is not beneficial.''
-* Graph DB: Neo4j v3.4.x
-* Search Index DB: Apache Solr 7.1.0 on CentOS Linux 7.3.x
+* Graph DB: [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Neo4j Neo4j] v3.4.x
+* Search Index DB: Apache Solr 7.1.0 on [https://github.com/NETESOLUTIONS/tech/wiki/Unix-Recipes CentOS Linux] 7.3.x
 
 === ETL ===
-* Python 2.7 (Anaconda2 distribution)
+* Python 3 (Anaconda3 distribution)
+** New code should use Python 3
+** Updated modules should be upgraded to Python 3 and tested
+* Legacy: Python 2.7 (Anaconda2 distribution)
 ** ''More flexibility than provided by specialized ETL tools, e.g. Pentaho Community Edition ETL. Community edition has significant limitations.''
 
+=== API ===
+* GraphQL
+* Python
+** Web server: Flask 
+** GraphQL service: flask_graphql + graphene + graphene_sqlalchemy
+** ORM: SQLAlchemy
+
 == Tools and Infrastructure ==
-* OS: CentOS Linux 7.4
-* Cloud hosting: Microsoft Azure
-* Monitoring
+* OS: [https://github.com/NETESOLUTIONS/tech/wiki/Unix-Recipes CentOS Linux] 7.4
+* Cloud hosting: [https://github.com/NETESOLUTIONS/tech/wiki/Microsoft-Azure-Recipes Microsoft Azure]
+* [https://github.com/NETESOLUTIONS/tech/wiki/Performance-and-Monitoring-Recipes Monitoring]
 ** [ ] TBD. Server resources and performance: Azure Linux Diagnostic Extension
 ** Service heartbeat and automatic restarts: monit
-* Version Control: Git
-* Continuous Integration: Jenkins
-* Tickets: JIRA
+* Version Control: [https://github.com/NETESOLUTIONS/tech/wiki/Git-and-GitHub-Recipes Git]
+* Continuous Integration: [https://github.com/NETESOLUTIONS/tech/wiki/Continuous-Integration-(CI)-and-Continuous-Delivery-(CD)-Recipes Jenkins]
+* Developers' IDE: [https://github.com/NETESOLUTIONS/tech/wiki/Database-Tools#JetBrains_DataGrip_or_IntelliJ_IDEA_Ultimate DataGrip]
+* SSH tunneling: (Mac) [https://www.tynsoe.org/v2/stm SSH Tunnel Manager]
+* Tickets: [https://github.com/NETESOLUTIONS/tech/wiki/Issue-(Ticket)-Management-Recipes#JIRA JIRA]
 * [ ] TODO. Automated Testing: George will develop queries to be tested using Jenkins and TAP. 
 ** [http://pgtap.org pgTap]
 ** [http://use.perl.org/use.perl.org/_jdavidb/journal/30641.html PL/SQL TAP]
