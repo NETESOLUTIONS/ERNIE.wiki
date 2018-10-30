@@ -39,7 +39,7 @@ sudo systemctl disable firewalld
 * If the project decides to enforce tunneling, Azure firewall (Azure dashboard > Network security group) should be used.
 
 === monit ===
-* <code>>sudo yum install monit</code>
+* <code>sudo yum install monit</code>
 * Customize [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monitrc /etc/monitrc]. This file should be owned by <code>root</code>: when doing <code>>sudo cp</code> make sure to omit <code>-p</code>.
 ** Set mail alerts to go to Slack
 ** Set server resource taxing alerts:
@@ -54,9 +54,9 @@ check system $HOST
 * Set service alerts in <code>/etc/monit.d/</code> for
 *# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/postgres-9.6.conf Postgres]
 *# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/jenkins.conf Jenkins]
-* <code>>sudo systemctl start monit</code>
+* <code>sudo systemctl start monit</code>
 
-To check monit status, use <code>>sudo monit status</code>.
+To check monit status, use <code>sudo monit status</code>.
 
 === Azure CLI ===
 ```Bash
@@ -136,8 +136,8 @@ Once Google 2FA is set up to authenticate you on a server, install SSH keys, so 
 # Copy the public key file <code>~/.ssh/id_rsa.pub</code> to the target server under a user account that has access
 
 * On a target server:
-# <code>~> mkdir ~/.ssh</code>
-# <code>~> chmod go-rwx ~/.ssh</code>
+# <code>mkdir ~/.ssh</code>
+# <code>chmod go-rwx ~/.ssh</code>
 # Using the copied key: <code>~> cat id_rsa.pub >>.ssh/authorized_keys</code>
 # [ ] TBD do wee need this? <code>sudoedit /etc/ssh/sshd_config</code>, add the following and restart <code>sshd</code>:
 ```
