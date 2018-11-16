@@ -41,13 +41,17 @@ sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
 # <code>systemctl start yum-cron</code>
 * [https://linuxaria.com/howto/enabling-automatic-updates-in-centos-7-and-rhel-7 Reference]
 
-=== Mounting disks ===
-# Provision and attach a disk to the server either using Azure CLI or the Azure Portal.
-# Use <code>dmesg</code> to find the device name of the newly attached disk.
-# Partition the new disk with <code>fdisk</code> and then write a Linux file system to the disk with <code>mkfs</code>.
-# Create or use an existing directory (preferably at the root level) and mount the partitioned disk to the system.
-# Be sure to populate the /etc/fstab file accordingly after mounting, that way the system will correctly remount the disks if there is a crash.
-* [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/add-disk Azure Documentation Reference]
+=== Add storage ===
+For each additional disk:
+# Attach it via <code>az vm disk attach -g PARDI --vm-name {myVM} --disk {myDataDisk} --new --size-gb {size}</code>.
+# The disk should appear as a device. Find it in <code>sudo -i blkid</code> and copy disk UUID.
+# Mount the new disk, e.g. <code>sudo mount /dev/sdg1 /pardidata5</code>
+# Add the disk UUID to <code>/etc/fstab</code>. For example, add the following line:
+```
+UUID=43204a4e-48b4-4c44-8db2-bc411fe10da4 /pardidata3        ext4         defaults,nofail                                                                   1  2
+```
+
+* Reference: [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/add-disk Add a disk to a Linux VM]
 
 === Disable Linux Firewall ===
 * [ ] TBD [http://jira.nete.com/browse/PAR-496 PAR-496 Evaluate a need in firewalling]
