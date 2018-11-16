@@ -42,11 +42,11 @@ sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
 * [https://linuxaria.com/howto/enabling-automatic-updates-in-centos-7-and-rhel-7 Reference]
 
 === Mounting disks ===
-* Provision and attach a disk to the server either using Azure CLI or the Azure Portal.
-* Use <code>dmesg</code> to find the device name of the newly attached disk.
-* Partition the new disk with <code>fdisk</code> and then write a Linux file system to the disk with <code>mkfs</code>.
-* Create or use an existing directory (preferably at the root level) and mount the partitioned disk to the system.
-* [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/add-disk Reference]
+# Provision and attach a disk to the server either using Azure CLI or the Azure Portal.
+# Use <code>dmesg</code> to find the device name of the newly attached disk.
+# Partition the new disk with <code>fdisk</code> and then write a Linux file system to the disk with <code>mkfs</code>.
+# Create or use an existing directory (preferably at the root level) and mount the partitioned disk to the system.
+* [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/add-disk Azure Documentation Reference]
 
 === Disable Linux Firewall ===
 * [ ] TBD [http://jira.nete.com/browse/PAR-496 PAR-496 Evaluate a need in firewalling]
