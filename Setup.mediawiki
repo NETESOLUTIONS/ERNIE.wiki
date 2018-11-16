@@ -46,6 +46,7 @@ sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
 # Use <code>dmesg</code> to find the device name of the newly attached disk.
 # Partition the new disk with <code>fdisk</code> and then write a Linux file system to the disk with <code>mkfs</code>.
 # Create or use an existing directory (preferably at the root level) and mount the partitioned disk to the system.
+# Be sure to populate the /etc/fstab file accordingly after mounting, that way the system will correctly remount the disks if there is a crash.
 * [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/add-disk Azure Documentation Reference]
 
 === Disable Linux Firewall ===
