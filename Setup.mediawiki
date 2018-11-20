@@ -65,7 +65,7 @@ sudo systemctl disable firewalld
 
 === monit ===
 * <code>sudo yum install monit</code>
-* Customize [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monitrc /etc/monitrc]. This file should be owned by <code>root</code>: when doing <code>>sudo cp</code> make sure to omit <code>-p</code>.
+* Customize [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monitrc /etc/monitrc]. This file should be owned by <code>root</code>: when doing <code>sudo cp</code> make sure to omit <code>-p</code>.
 ** Set mail alerts to go to Slack
 ** Set server resource taxing alerts:
 ```
@@ -163,7 +163,7 @@ Once Google 2FA is set up to authenticate you on a server, install SSH keys, so 
 * On a target server:
 # <code>mkdir ~/.ssh</code>
 # <code>chmod go-rwx ~/.ssh</code>
-# Using the copied key: <code>~> cat id_rsa.pub >>.ssh/authorized_keys</code>
+# Using the copied key: <code>cat id_rsa.pub >>.ssh/authorized_keys</code>
 # [ ] TBD do wee need this? <code>sudoedit /etc/ssh/sshd_config</code>, add the following and restart <code>sshd</code>:
 ```
 Match Address {client IP}
@@ -171,8 +171,8 @@ Match Address {client IP}
 ```
 
 == Utilities ==
-* GNU Parallel: <code>>sudo yum install -y parallel</code>
-* FTP Client lftp: <code>>sudo yum install -y lftp</code>
+* GNU Parallel: <code>sudo yum install -y parallel</code>
+* FTP Client lftp: <code>sudo yum install -y lftp</code>
 
 == ClamAV ==
 ```Bash
@@ -232,7 +232,7 @@ sudo systemctl start postgresql-9.6
 ```
 
 2. Initial Postgres setup
-Using <code>>sudo -u postgres psql</code>:
+Using <code>sudo -u postgres psql</code>:
 ```SQL
 -- Requires server restart
 ALTER SYSTEM
@@ -258,7 +258,7 @@ CREATE DATABASE {main DB} OWNER {user};
 ```
 
 3. Restart server under original user:
-<code>>sudo systemctl restart postgresql-9.6</code>
+<code>sudo systemctl restart postgresql-9.6</code>
 
 4. Allocate hard drive space and create tablespaces. See [[Database Recipes#Server Performance Tuning|tips below]].
 
@@ -271,7 +271,7 @@ export PGDATA=/var/lib/pgsql/9.6/data
 export PGDATABASE=ernie
 ```
 :* ''This makes scripts (which mostly connect to Postgres on the same server) less verbose and more portable between systems. It'd also help a lot if connection parameters ever need to change.''
-:* Users can override these defaults via command line, particularly to connect under their own accounts, e.g <code>>psql -U dk</code>.
+:* Users can override these defaults via tcommand line, particularly to connect under their own accounts, e.g <code>psql -U dk</code>.
 * For Jenkins-executed local scripts these could be set on the fly in Manage Jenkins > Configure System > Global properties > Environment variables.
 
 === Tablespaces ===
