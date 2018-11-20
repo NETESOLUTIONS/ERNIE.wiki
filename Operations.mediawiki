@@ -6,7 +6,7 @@ Triage of problems is a primary responsibility of an on-call team member. These 
 # Services going down: we should receive notifications for these from <code>monit</code>
 
 The on-call schedule is available on the [[Home#Team_Calendar|Team Calendar]] and includes weekends. The process should take high priority and consists of:
-# Monitoring of the [https://neteteam.slack.com/channels/ernie-notifications <code>#ernie-notifications</code> Slack channel] Slack channel for failures.
+# Monitoring of the [https://neteteam.slack.com/channels/ernie-notifications <code>#ernie-notifications</code> Slack channel] for failures.
 #* SLA for weekday business hours: hourly check, after hours: check once.
 #* SLA for weekends: check once a day.
 # Coordination and communication with other team members
