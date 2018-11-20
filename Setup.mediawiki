@@ -172,7 +172,7 @@ Match Address {client IP}
 
 == Utilities ==
 * GNU Parallel: <code>>sudo yum install -y parallel</code>
-* FTP CLIENT lftp: sudo yum install -y lftp
+* FTP CLIENT lftp: <code>>sudo yum install -y lftp</code>
 
 == ClamAV ==
 ```Bash
