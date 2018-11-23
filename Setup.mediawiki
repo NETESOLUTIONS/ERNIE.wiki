@@ -6,7 +6,7 @@
 == Linux VM ==
 === Create Azure VM ===
 # Login to Azure under [[Home#Environments|NETE Azure Pay-As-You-Go subscription]]
-# Add a VM
+# Add a VM:
 # Basic
 #* Region = <code>East US 2</code>
 #* Image = <code>CentOS-based 7.5</code>
@@ -20,6 +20,8 @@
 #* Accelerated networking = off
 # Management
 #* OS guest diagnostics = on
+# Create
+# Configure public DNS
 
 === Setup Linux ===
 ==== Add elrepo ====
@@ -28,10 +30,8 @@ sudo rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
 sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
 ```
 
-==== Harden OS ====
-* Run [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Security/baseline_hardenning_centOS.sh the hardening script]
-
 ==== Configure authentication, groups and users ====
+# Increaase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
 # Create the core team group: <code>sudo addgroup erniecore</code>
 # Create the PARDI end user group: <code>sudo addgroup ernieusers</code>
 # Create all Linux users and add <code>ernie_admin</code> and core team users to the <code>wheel</code> group for <code>sudo</code>: <code>sudo adduser -g erniecore -G wheel {user}</code>
@@ -39,7 +39,9 @@ sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
 #* <code>sudo yum install -y google-authenticator</code>
 # Configure system banner
 # Configure SSH: upload and copy [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Linux/etc/ssh/sshd_config sshd_config] file to <code>/etc/ssh/</code>
-# Increaase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
+
+==== Harden OS ====
+* Run [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Security/baseline_hardenning_centOS.sh the hardening script]
 
 === Configure automatic updates ===
 * [ ] TBD. This might be not [https://access.redhat.com/discussions/1238193 advisable].
