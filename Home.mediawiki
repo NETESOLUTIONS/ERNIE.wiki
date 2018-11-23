@@ -31,8 +31,8 @@ Obtain server DNS names from a team member.
 # ERNIE Analytical Server (transient, hard disk is not being persisted)
 #* [ ] TBD Persist the hard drive
 # ERNIE Neo4j server
-#* Azure Size <code></code>
-#* Azure Standard D16s v3: 16 VCPUs, 64 GB RAM
+#* Azure size E8s_v3: <code>8 CPUs, 64 GB RAM</code>
+#* <s>Phase I: Azure size D16s_v3: 16 VCPUs, 64 GB RAM</s>
 #* 32 GB OS disk of <code>Premium_LRS</code> Azure storage
 # [ ] TBD. Phase I, currently not available. ERNIE Solr server
 #* Azure Standard DS4: 8 VCPUs, 28 GB RAM
