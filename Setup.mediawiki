@@ -5,8 +5,10 @@
 
 == Linux VM ==
 === Create Azure VM ===
-# Create a resource
-# Pick <code>CentOS 7.4</code> from RogueWave
+# Login to Azure under [[Home#Environments|NETE Azure Pay-As-You-Go subscription]]
+# Add a VM
+#* Region = <code>East US 2</code>
+#* Image = <code>CentOS-based 7.5</code>
 # Select an appropriate server model
 # Assign a VM to the <code>ERNIE</code> resource group and the <code>ernie1-nsg</code> NSG
 # Create a public IP and assign it to a network adapter
