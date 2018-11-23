@@ -32,9 +32,9 @@ sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
 
 ==== Configure authentication, groups and users ====
 # Increaase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
-# Create the core team group: <code>sudo addgroup erniecore</code>
-# Create the PARDI end user group: <code>sudo addgroup ernieusers</code>
-# Create all Linux users and add <code>ernie_admin</code> and core team users to the <code>wheel</code> group for <code>sudo</code>: <code>sudo adduser -g erniecore -G wheel {user}</code>
+# Create the core team group: <code>sudo groupadd erniecore</code>
+# Create the PARDI end user group: <code>sudo groupadd ernieusers</code>
+# [https://github.com/NETESOLUTIONS/ERNIE_private/wiki#User_Provisioning Create core team Linux users] and add <code>ernie_admin</code> and core team users to the <code>wheel</code> group for <code>sudo</code>.
 # Configure PAM
 #* <code>sudo yum install -y google-authenticator</code>
 # Configure system banner
