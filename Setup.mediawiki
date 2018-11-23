@@ -7,11 +7,19 @@
 === Create Azure VM ===
 # Login to Azure under [[Home#Environments|NETE Azure Pay-As-You-Go subscription]]
 # Add a VM
+# Basic
 #* Region = <code>East US 2</code>
 #* Image = <code>CentOS-based 7.5</code>
-# Select an appropriate server model
-# Assign a VM to the <code>ERNIE</code> resource group and the <code>ernie1-nsg</code> NSG
-# Create a public IP and assign it to a network adapter
+#* Select an appropriate server size
+# Disks
+#* Add an appropriate number of premium storage disks
+# Networking
+#* Virtual network = <code>ERNIE-vnet</code>
+#* Public IP = new
+#* NSG = Advanced > <code>ernie1-nsg</code>
+#* Accelerated networking = off
+# Management
+#* OS guest diagnostics = on
 
 === Setup Linux ===
 ==== Add elrepo ====
