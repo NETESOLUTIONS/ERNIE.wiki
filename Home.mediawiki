@@ -28,12 +28,15 @@ Obtain server DNS names from a team member.
 # ERNIE Dev/Prod server
 #* Azure Standard D8s v3: 8 VCPUs, 32 GB RAM
 #* 8 x 1 TB disks + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
-# ERNIE Solr server
-#* Azure Standard DS4: 8 VCPUs, 28 GB RAM
-#* 1 TB disk + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
+# ERNIE Analytical Server (transient, hard disk is not being persisted)
+#* [ ] TBD Persist the hard drive
 # ERNIE Neo4j server
+#* Azure Size <code></code>
 #* Azure Standard D16s v3: 16 VCPUs, 64 GB RAM
 #* 32 GB OS disk of <code>Premium_LRS</code> Azure storage
+# [ ] TBD. Phase I, currently not available. ERNIE Solr server
+#* Azure Standard DS4: 8 VCPUs, 28 GB RAM
+#* 1 TB disk + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
 
 === SSH access ===
 The servers are accessible over the Internet using SSH keys and two-factor authentication with Google Authenticator. Here are the steps to get access:
