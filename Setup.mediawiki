@@ -24,7 +24,9 @@
 # Configure public DNS
 
 === Setup Linux ===
-==== Add elrepo ====
+=== Customize ===
+# Add the <code>EPEL</code> repo: <code>sudo yum install -y epel-release</code>
+# Add the <code>elrepo</code>:
 ```Bash
 sudo rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
 sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
