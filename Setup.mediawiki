@@ -24,7 +24,7 @@
 # Configure public DNS
 
 === Setup Linux ===
-=== Customize ===
+==== Customize ====
 # Add the <code>EPEL</code> repo: <code>sudo yum install -y epel-release</code>
 # Add the <code>elrepo</code>:
 ```Bash
