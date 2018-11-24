@@ -43,7 +43,7 @@ The servers are accessible over the Internet using SSH keys and two-factor authe
 # Have your Linux account created.
 # Give your public key (<code>~/.ssh/id_rsa.pub</code>) to a team member to add on the server to <code>~/.ssh/authorized_keys</code>
 # Have a team member generate your Google Authenticator key. 
-#* Under your account run: <code>google-authenticator --time-based --force --disallow-reuse --window-size=17 --rate-time=30 --rate-limit=3</code>
+#* Under your account run: <code>google-authenticator --time-based --force --disallow-reuse --window-size=3 --rate-time=30 --rate-limit=3</code>
 #* The generated QR code could be scanned with Authenticator mobile app by Google to install the key.
 # Install Authenticator mobile app (by Google) and add a Time Based account using that key.
 # <code>ssh -i ~/.ssh/id_rsa {user}@{server}</code>.
