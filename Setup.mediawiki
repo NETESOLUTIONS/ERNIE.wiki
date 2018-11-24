@@ -39,7 +39,7 @@ sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
 # [https://github.com/NETESOLUTIONS/ERNIE_private/wiki#User_Provisioning Create core team Linux users] and add <code>ernie_admin</code> and core team users to the <code>wheel</code> group for <code>sudo</code>.
 # Configure PAM
 #* <code>sudo yum install -y google-authenticator</code>
-# Configure system banner
+# Configure system banner: upload and copy [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Linux/etc/issue.net issue.net] file to <code>/etc/</code>
 # Configure SSH: upload and copy [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Linux/etc/ssh/sshd_config sshd_config] file to <code>/etc/ssh/</code>
 
 ==== Harden OS ====
