@@ -45,10 +45,11 @@ HEREDOC
 sudo chmod a+r /etc/yum.repos.d/*
 yum check-update
 sudo yum install -y azure-cli
-```
-# Add the <code>EPEL</code> repo: <code>sudo yum install -y epel-release</code>
-# Add the <code>elrepo</code>:
-```Bash
+
+# Add the EPEL repo
+sudo yum install -y epel-release
+
+## Add the elrepo ##
 sudo rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
 sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
 ```
