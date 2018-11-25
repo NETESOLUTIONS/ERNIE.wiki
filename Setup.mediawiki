@@ -29,7 +29,7 @@
 ## Update OMI to 1.4.2-3+ ##
 sudo rpm -Uvh https://packages.microsoft.com/config/rhel/7/packages-microsoft-prod.rpm
 sudo yum update -y omi
-sudo rm -rf /home/omi
+sudo rm -rf /home/omi /var/spool/mail/omi
 
 ## Azure CLI ##
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
