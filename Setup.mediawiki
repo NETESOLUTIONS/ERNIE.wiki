@@ -25,12 +25,38 @@
 
 === Setup Linux ===
 ==== Customize ====
+```Bash
+## Update OMI to 1.4.2-3+ ##
+sudo rpm -Uvh https://packages.microsoft.com/config/rhel/7/packages-microsoft-prod.rpm
+sudo yum update -y omi
+sudo rm -rf /home/omi
+
+## Azure CLI ##
+sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+{ cat <<'HEREDOC'
+[azure-cli]
+name=Azure CLI
+baseurl=https://packages.microsoft.com/yumrepos/azure-cli
+enabled=1
+gpgcheck=1
+gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+HEREDOC
+} | sudo tee /etc/yum.repos.d/azure-cli.repo
+sudo chmod a+r /etc/yum.repos.d/*
+yum check-update
+sudo yum install -y azure-cli
+```
 # Add the <code>EPEL</code> repo: <code>sudo yum install -y epel-release</code>
 # Add the <code>elrepo</code>:
 ```Bash
 sudo rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
 sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
 ```
+
+References:
+* [https://docs.microsoft.com/en-us/windows-server/administration/linux-package-repository-for-microsoft-software Linux Software Repository for Microsoft Products]
+* [https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest Azure CLI]
+* [https://github.com/Microsoft/omi/issues/514 Azure OMI user automatically created]
 
 ==== Configure authentication, groups and users ====
 # Increaase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
