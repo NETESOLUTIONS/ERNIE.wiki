@@ -59,6 +59,14 @@ References:
 * [https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest Azure CLI]
 * [https://github.com/Microsoft/omi/issues/514 Azure OMI user automatically created]
 
+==== Utilities ====
+* PCRE grep: <code>sudo yum install -y pcre-tools</code>
+* GNU Parallel: <code>sudo yum install -y parallel</code>
+* <code>jq</code>: <code>sudo yum install -y jq</code>
+* FTP Client lftp: <code>sudo yum install -y lftp</code>
+* <code>sudo yum install nano</code>
+** ''Some people don't use emacs nor vi''
+
 ==== Configure authentication, groups and users ====
 # Increaase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
 # Create the core team group: <code>sudo groupadd erniecore</code>
@@ -125,17 +133,9 @@ check system $HOST
 
 To check monit status, use <code>sudo monit status</code>.
 
-=== Azure CLI ===
-```Bash
-sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
-sudo sh -c 'echo -e "[azure-cli]\nname=Azure CLI\nbaseurl=https://packages.microsoft.com/yumrepos/azure-cli\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/azure-cli.repo'
-yum check-update
-sudo yum install -y azure-cli
-```
-* Reference: [https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest Azure CLI]
-
 === Azure Linux Diagnostic Extension ===
 * [ ] TBD. [https://serverfault.com/questions/894671/ms-azure-linux-diagnostic-extension-3-0-does-not-post-metrics-to-azure/ This is currently not working on either of ERNIE servers]
+
 ==== Generate a SAS token ====
 As of this writing, [https://serverfault.com/questions/894671/ms-azure-linux-diagnostic-extension-3-0-does-not-post-metrics-to-azure this works correctly only in Azure Power Shell] on Windows. This could be done on your own machine.
 * Install Azure PowerShell from an admin PowerShell prompt:
@@ -211,10 +211,6 @@ Once Google 2FA is set up to authenticate you on a server, install SSH keys, so 
 Match Address {client IP}
        AuthenticationMethods publickey
 ```
-
-== Utilities ==
-* GNU Parallel: <code>sudo yum install -y parallel</code>
-* FTP Client lftp: <code>sudo yum install -y lftp</code>
 
 == ClamAV ==
 ```Bash
