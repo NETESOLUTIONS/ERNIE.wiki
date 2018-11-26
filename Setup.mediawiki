@@ -107,6 +107,10 @@ sudo systemctl disable firewalld
 ```
 * If the project decides to enforce tunneling, Azure firewall (Azure dashboard > Network security group) should be used.
 
+=== Set up Backup ===
+Azure Dashboard > Virtual Machines > {server} > Backup > 
+# Choose backup policy = <code>ERNIEDaily</code>
+# Enable Backup
 
 === Azure Linux Diagnostic Extension ===
 * [ ] TBD. [https://serverfault.com/questions/894671/ms-azure-linux-diagnostic-extension-3-0-does-not-post-metrics-to-azure/ This is currently not working on either of ERNIE servers]
