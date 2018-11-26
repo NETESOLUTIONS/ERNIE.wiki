@@ -83,16 +83,7 @@ References:
 # Run <code>sudo ./harden_server.sh</code>. 
 #* Warning: it updates Linux kernel and all packages to their latest versions. In the case of kernel update, it would reboot the server.
 #* The script automatically makes changes that it can to harden a CentOS server per the Baseline Security Configuration derived from the Center for Internet Security (CIS) Security Benchmarks.
-
-=== Configure automatic updates ===
-* [ ] TBD. This might be not [https://access.redhat.com/discussions/1238193 advisable].
-# <code>yum install -y yum-cron</code>
-# <code>sudoedit /etc/yum/yum-cron.conf</code>
-# <code>emit_via = email</code>
-# Create an Email integration in [https://neteteam.slack.com/apps/A0F7VRFKN-jenkins-ci NETE Slack] for ERNIE Servers to post to <code>#ernie-notifications</code>
-# <code>email_to = {Slack integration email}</code>
-# <code>systemctl start yum-cron</code>
-* [https://linuxaria.com/howto/enabling-automatic-updates-in-centos-7-and-rhel-7 Reference]
+#* TODO Implement periodic hardening
 
 === Add storage ===
 For each additional disk:
