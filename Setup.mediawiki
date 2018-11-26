@@ -107,25 +107,6 @@ sudo systemctl disable firewalld
 ```
 * If the project decides to enforce tunneling, Azure firewall (Azure dashboard > Network security group) should be used.
 
-=== monit ===
-* <code>sudo yum install monit</code>
-* Customize [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monitrc /etc/monitrc]. This file should be owned by <code>root</code>: when doing <code>sudo cp</code> make sure to omit <code>-p</code>.
-** Set mail alerts to go to Slack
-** Set server resource taxing alerts:
-```
-check system $HOST
-  if loadavg (1min) > 4 then alert
-  if loadavg (5min) > 2 then alert
-  if cpu usage > 95% for 10 cycles then alert
-  if memory usage > 75% then alert
-  if swap usage > 25% then alert
-```
-* Set service alerts in <code>/etc/monit.d/</code> for
-*# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/postgres-9.6.conf Postgres]
-*# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/jenkins.conf Jenkins]
-* <code>sudo systemctl start monit</code>
-
-To check monit status, use <code>sudo monit status</code>.
 
 === Azure Linux Diagnostic Extension ===
 * [ ] TBD. [https://serverfault.com/questions/894671/ms-azure-linux-diagnostic-extension-3-0-does-not-post-metrics-to-azure/ This is currently not working on either of ERNIE servers]
@@ -354,3 +335,23 @@ For the <code>#ernie-notifications</code> channel:
 *# Configure > Channel = <code>#pardi-notifications</code>
 *# Configure > Trigger events: = <code>Issue Created,Issue Updated,Issue Assigned,Issue Resolved,Issue Closed,Issue Commented,Issue Reopened,Issue Deleted,Issue Moved,TO DO,In Progress,Done</code>
 *# Save
+
+== monit ==
+* <code>sudo yum install monit</code>
+* Customize [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monitrc /etc/monitrc]. This file should be owned by <code>root</code>: when doing <code>sudo cp</code> make sure to omit <code>-p</code>.
+** Set mail alerts to go to Slack
+** Set server resource taxing alerts:
+```
+check system $HOST
+  if loadavg (1min) > 4 then alert
+  if loadavg (5min) > 2 then alert
+  if cpu usage > 95% for 10 cycles then alert
+  if memory usage > 75% then alert
+  if swap usage > 25% then alert
+```
+* Set service alerts in <code>/etc/monit.d/</code> for
+*# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/postgres-9.6.conf Postgres]
+*# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/jenkins.conf Jenkins]
+* <code>sudo systemctl start monit</code>
+
+To check monit status, use <code>sudo monit status</code>.
