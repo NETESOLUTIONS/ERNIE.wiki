@@ -298,19 +298,33 @@ Create tablespaces:
 == (Neo4j Server) Neo4j ==
 * Install Neo4j per [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Installation the Neo4j recipes]
 
-== Python ==
-* Install [https://docs.anaconda.com/anaconda/install/linux.html Anaconda2 distribution]
+== (Dev/Prod, Analytical Server) Python 3 ==
+* Install [https://docs.anaconda.com/anaconda/install/linux.html Anaconda3 distribution]
+*# Navigate to the link for the most recent version, then download it on the server, e.g. <code>wget https://repo.anaconda.com/archive/Anaconda3-5.3.0-Linux-x86_64.sh</code>
+*# <code>chmod ug+x Anaconda3*.sh</code>
+*# <code>sudo ./Anaconda3*.sh</code>
+*# Accept the license agreement
+*# Enter the following location: <code>/anaconda3</code>
+*# Enter defaults in other prompts and finish installation
+*# <code>sudo /anaconda3/bin/pip install --upgrade pip</code>
+* Set up environment:
+*# Upload [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Python/etc/profile.d/env_anaconda_python3.sh configuration script] to the server and copy it to <code>/etc/profile.d/</code>
+*# <code>sudo chmod o+r /etc/profile.d/*.sh</code>
+*# Re-login or source the config script
 * Install modules:
-** <code>sudo /anaconda2/bin/pip install psycopg2</code>
-** <code>sudo /anaconda2/bin/pip install cx_Oracle</code>
-*** (Dev, Prod, Prod Reporting) Download and install [http://www.oracle.com/technetwork/topics/linuxx86-64soft-092277.html Oracle instant client (Basic Lite) RPM]. Set <code>LD_LIBRARY_PATH=:/usr/lib/oracle/12.1/client64/lib</code> in the environment. For Jenkins, this needs to be done in Manage Jenkins > Configure System > Global properties > Environment variables.
-**** [ ] TODO. How is it actually configured in Prod and Prod Reporting?
-** <code>sudo /anaconda2/bin/pip install lxml</code>
-** <code>sudo /anaconda2/bin/pip install inflect</code>
-** <code>sudo /anaconda2/bin/pip install graphene_sqlalchemy</code>
-** <code>sudo /anaconda2/bin/pip install Flask-GraphQL</code>
+** <code>sudo /anaconda3/bin/pip install psycopg2</code>
+** <code>sudo /anaconda3/bin/pip install tzlocal</code>
+** <code>sudo /anaconda3/bin/pip install lxml</code>
+** <code>sudo /anaconda3/bin/pip install inflect</code>
+** <code>sudo /anaconda3/bin/pip install graphene_sqlalchemy</code>
+** <code>sudo /anaconda3/bin/pip install Flask-GraphQL</code>
+* Grant permissions to all users: <code>sudo chmod o+rx -R /anaconda3</code>
+*# TBD [ ] Figure out what permissions are exactly needed for Anaconda and installed packages to be executable by all users.
 
-== Jenkins ==
+References: 
+# [http://docs.anaconda.com/anaconda/install/linux/ Anaconda Documentation - Installing on Linux]
+
+== (Dev/Prod) Jenkins ==
 * Install Jenkins per usual Jenkins recipes
 ** Move Jenkins user to the main <code>pardicore</code> group: <code>sudo usermod -g pardicore jenkins</code>
 * Configure Jenkins per usual Jenkins recipes
@@ -349,9 +363,11 @@ check system $HOST
   if memory usage > 75% then alert
   if swap usage > 25% then alert
 ```
-* Set service alerts in <code>/etc/monit.d/</code> for
-*# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/postgres-9.6.conf Postgres]
-*# (ERNIE server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monit.d/jenkins.conf Jenkins]
+* Set service alerts in <code>/etc/monit.d/</code> for services running on each server:
+*# [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Postgres/etc/monit.d/postgres-9.6.conf Postgres]
+*# [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Neo4j/etc/monit.d/neo4j.conf Neo4j]
+*# [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Solr/etc/monit.d/solr.conf Solr]
+*# [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Jenkins/etc/monit.d/jenkins.conf Jenkins]
 * <code>sudo systemctl start monit</code>
 
 To check monit status, use <code>sudo monit status</code>.
