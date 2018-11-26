@@ -187,7 +187,7 @@ Match Address {client IP}
        AuthenticationMethods publickey
 ```
 
-== ClamAV ==
+== (ERNIE Dev) ClamAV ==
 ```Bash
 sudo yum install -y epel-release
 sudo yum install -y clamav-server clamav-data clamav-update clamav-filesystem clamav clamav-scanner-systemd clamav-devel clamav-lib clamav-server-systemd
