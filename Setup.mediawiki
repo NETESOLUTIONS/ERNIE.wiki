@@ -78,12 +78,12 @@ References:
 # Configure system banner: upload and copy [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Linux/etc/issue.net issue.net] file to <code>/etc/</code>
 # Configure SSH: upload and copy [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Linux/etc/ssh/sshd_config sshd_config] file to <code>/etc/ssh/</code>
 
-==== Harden OS ====
+==== Harden Server ====
 # Upload [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Security/hardening/ Hardening script files] to the server 
 # Run <code>sudo ./harden_server.sh</code>. 
-#* Warning: it updates Linux kernel and all packages to their latest versions. In the case of kernel update, it would reboot the server.
+#* Warning: it updates Linux kernel and all packages to their latest versions. In the case of a kernel update, it would reboot the server.
 #* The script automatically makes changes that it can to harden a CentOS server per the Baseline Security Configuration derived from the Center for Internet Security (CIS) Security Benchmarks.
-#* TODO Implement periodic hardening
+#* [ ] TODO Implement periodic hardening
 
 === Add storage ===
 For each additional disk:
