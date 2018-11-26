@@ -187,7 +187,7 @@ Match Address {client IP}
        AuthenticationMethods publickey
 ```
 
-== (ERNIE Dev) ClamAV ==
+== (Dev/Prod) ClamAV ==
 ```Bash
 sudo yum install -y epel-release
 sudo yum install -y clamav-server clamav-data clamav-update clamav-filesystem clamav clamav-scanner-systemd clamav-devel clamav-lib clamav-server-systemd
@@ -228,7 +228,7 @@ To scan files periodically, create a Jenkins jobs, running <code>sudo clamscan -
 
 For more info, see [https://hostpresto.com/community/tutorials/how-to-install-clamav-on-centos-7/ How to Install ClamAV on CentOS 7].
 
-== Postgres ==
+== (Dev/Prod, Analytical Server) Postgres ==
 === Installation ===
 1. Install
 ```Bash
@@ -295,8 +295,8 @@ Create tablespaces:
 # <code>temp_tbs</code> for the Postgres <code>temp_tablespace</code> and for all staging tables
 # <code>user_tbs</code> for the Postgres <code>default_tablespace</code> and for all non-public (user) objects
 
-== Neo4j ==
-* Install Neo4j on a separate server per [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Installation Neo4j recipes]
+== (Neo4j Server) Neo4j ==
+* Install Neo4j per [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Installation the Neo4j recipes]
 
 == Python ==
 * Install [https://docs.anaconda.com/anaconda/install/linux.html Anaconda2 distribution]
