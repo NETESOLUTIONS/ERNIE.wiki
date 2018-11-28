@@ -2,9 +2,7 @@ Welcome to the ERNIE Wiki!
 
 '''ERNIE (Enhanced Research Network Informatics Environment) SBIR/NIDA project'''
 
-* [[Setup]]
-* [[Operations]]
-* [[Technology Stack and Approach]]
+* [[https://github.com/NETESOLUTIONS/ERNIE_private/wiki ERNIE private team Wiki]]
 
 == Big Picture ==
 [[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram.png]]
