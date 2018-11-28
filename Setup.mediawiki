@@ -174,7 +174,7 @@ az vm extension set --publisher Microsoft.Azure.Diagnostics --name LinuxDiagnost
 ```
 * Reference: [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/diagnostic-extension Use Linux Diagnostic Extension to monitor metrics and logs]
 
-=== (Neo4j Server) ===
+=== (Neo4j Server) SSH for System Accounts ===
 * Set up [https://github.com/NETESOLUTIONS/ERNIE_Private/wiki#Set_up_System_Accounts SSH for System Accounts]
 
 == (Dev/Prod) ClamAV ==
