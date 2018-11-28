@@ -85,6 +85,9 @@ References:
 #* The script automatically makes changes that it can to harden a CentOS server per the Baseline Security Configuration derived from the Center for Internet Security (CIS) Security Benchmarks.
 #* [ ] TODO Implement periodic hardening
 
+==== (Neo4j Server) SSH for System Accounts ====
+* Set up [https://github.com/NETESOLUTIONS/ERNIE_Private/wiki#Set_up_System_Accounts SSH for System Accounts]
+
 === Add storage ===
 For each additional disk:
 # Attach it via <code>az vm disk attach -g PARDI --vm-name {myVM} --disk {myDataDisk} --new --size-gb {size}</code>.
@@ -173,9 +176,6 @@ az vm extension set --publisher Microsoft.Azure.Diagnostics --name LinuxDiagnost
    --settings portal_public_settings.json
 ```
 * Reference: [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/diagnostic-extension Use Linux Diagnostic Extension to monitor metrics and logs]
-
-=== (Neo4j Server) SSH for System Accounts ===
-* Set up [https://github.com/NETESOLUTIONS/ERNIE_Private/wiki#Set_up_System_Accounts SSH for System Accounts]
 
 == (Dev/Prod) ClamAV ==
 ```Bash
