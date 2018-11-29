@@ -1,4 +1,20 @@
 == Operational Procedures ==
+* [https://github.com/NETESOLUTIONS/ERNIE_Private/wiki#User_Provisioning User Provisioning]
+
+=== Jenkins ===
+==== Update ====
+Update all plug-ins, then Jenkins after you see a notification in Jenkins UI:
+```Bash
+sudo monit unmonitor jenkins
+sudo systemctl stop jenkins
+sudo yum update -y jenkins
+sudo systemctl start jenkins
+sudo monit monitor jenkins
+```
+
+=== monit ===
+* Update: <code>sudo yum update -y monit</code>
+
 === On-call duties ===
 Triage of problems is a primary responsibility of an on-call team member. These include:
 # Scheduled job failures. Exclude ad-hoc builds launched manually by developers.
@@ -24,18 +40,10 @@ The on-call schedule is available on the [[Home#Team_Calendar|Team Calendar]] an
 === Azure VMs ===
 Backup using Azure Recovery Vault is set up for all VMs with the following policy:
 * Backup Frequency: Daily at 3:00 AM EST
-* Retention of daily backup point: Retain backup taken every day at 3:00 AM for 5 Day(s)
-* Retention of weekly backup point: Retain backup is taken every week on Sunday at 3:00 AM for 4 Week(s)
-* Retention of monthly backup point: Retain backup taken every month on 1 at 3:00 AM for 6 Month(s)
+* Maximum backups per VM = 8:
+*# Retention of daily backup point: Retain backup taken every day at 3:00 AM for 3 Day(s)
+*# Retention of weekly backup point: Retain backup is taken every week on Sunday at 3:00 AM for 2 Week(s)
+*# Retention of monthly backup point: Retain backup taken every month on 1 at 3:00 AM for 3 Month(s)
 
 == Jenkins ==
 * [http://localhost:58081/ ERNIE Jenkins (tunneled)]
-=== Update ===
-Update all plug-ins, then Jenkins after you see a notification in Jenkins UI:
-```Bash
-sudo monit unmonitor jenkins
-sudo systemctl stop jenkins
-sudo yum update -y jenkins
-sudo systemctl start jenkins
-sudo monit monitor jenkins
-```
