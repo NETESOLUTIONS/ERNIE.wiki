@@ -44,7 +44,7 @@ Backup using an Azure Recovery Vault (LRS) is set up for all VMs with the follow
 *# Retention of daily backup point: Retain backup taken every day at 3:00 AM for 3 Day(s)
 *# Retention of weekly backup point: Retain backup is taken every week on Sunday at 3:00 AM for 2 Week(s)
 *# Retention of monthly backup point: Retain backup taken every month on 1 at 3:00 AM for 3 Month(s)
-*# Retention of monthly backup point: Retain backup taken December 31 at 3:00 AM for 1 year
+*# Retention of yearly backup point: Retain backup taken December 31 at 3:00 AM for 1 year
 
 == Jenkins ==
 * [http://localhost:58081/ ERNIE Jenkins (tunneled)]
