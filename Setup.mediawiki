@@ -1,5 +1,7 @@
 == Azure ==
 * Create the <code>ERNIE</code> Azure Resource Group
+* Create the <code>ERNIE-LRS</code> Recovery Service Vault
+** Properties > Backup Configuration > Update > Storage replication type = Locally-redundant
 * Create the <code>ernie1-nsg</code> Azure Network Security Group
 * Open port 22 only on the Azure firewall in the Network Security Group settings
 
