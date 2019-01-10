@@ -38,12 +38,13 @@ The on-call schedule is available on the [[Home#Team_Calendar|Team Calendar]] an
 
 == Backup ==
 === Azure VMs ===
-Backup using Azure Recovery Vault is set up for all VMs with the following policy:
+Backup using an Azure Recovery Vault (LRS) is set up for all VMs with the following <code>Maximum-9-points</code> policy:
 * Backup Frequency: Daily at 3:00 AM EST
-* Maximum backups per VM = 8:
+* Maximum backups per VM = 9:
 *# Retention of daily backup point: Retain backup taken every day at 3:00 AM for 3 Day(s)
 *# Retention of weekly backup point: Retain backup is taken every week on Sunday at 3:00 AM for 2 Week(s)
 *# Retention of monthly backup point: Retain backup taken every month on 1 at 3:00 AM for 3 Month(s)
+*# Retention of monthly backup point: Retain backup taken December 31 at 3:00 AM for 1 year
 
 == Jenkins ==
 * [http://localhost:58081/ ERNIE Jenkins (tunneled)]
