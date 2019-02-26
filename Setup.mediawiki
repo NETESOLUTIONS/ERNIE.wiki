@@ -321,7 +321,7 @@ References:
 == (Dev/Prod) Jenkins ==
 * Install Jenkins per [https://github.com/NETESOLUTIONS/tech/wiki/Continuous-Integration-(CI)-and-Continuous-Delivery-(CD)-Recipes#RedHatCentOS_Linux the Jenkins recipes]
 ** Move Jenkins user to the main <code>pardicore</code> group: <code>sudo usermod -g pardicore jenkins</code>
-** Use <code>/erniedev_data1/jenkins_home</code> as <code>JENKINS_HOME</code>.
+** Use <code>/erniedev_data1/jenkins_home</code> as <code>JENKINS_HOME</code>
 * Configure Jenkins per [https://github.com/NETESOLUTIONS/tech/wiki/Continuous-Integration-(CI)-and-Continuous-Delivery-(CD)-Recipes#Jenkins the Jenkins recipes]
 ** Configure Global Security > Enable security, Security Realm = Jenkins’ own user database
 ** Naming Strategy 
