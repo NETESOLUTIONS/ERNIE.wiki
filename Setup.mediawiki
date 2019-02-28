@@ -226,7 +226,7 @@ For more info, see [https://hostpresto.com/community/tutorials/how-to-install-cl
 === Installation ===
 # Install Postgres per [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Install the recipes]
 # Configure per [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Initial_Configuration the recipes]
-# Allocate hard drive space and create tablespaces. See [[Database Recipes#Server Performance Tuning|tips below]]. Make sure that the Postgres service user which was set up above (<code>postgres</code>) can read and write to the parent and the actual tablespace directories.
+# Set up [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Linux_Set_Up_User_Access user access]
 
 === Default client parameters ===
 * <code>/etc/profile.d/postgres_defaults.sh</code>:
@@ -239,10 +239,9 @@ export PGDATABASE=ernie
 * For Jenkins-executed local scripts these could be set on the fly in Manage Jenkins > Configure System > Global properties > Environment variables.
 
 === Tablespaces ===
-Create tablespaces:
+Allocate hard drive space and create tablespaces. See [[Database Recipes#Server Performance Tuning|tips below]]. Make sure that the Postgres service user which was set up above (<code>postgres</code>) can read and write to the parent and the actual tablespace directories:
 # <code>{module}_tbs</code> per each module
 # <code>index_tbs</code> for all indexes
-# <code>history_tbs</code> for history tables
 # <code>temp_tbs</code> for the Postgres <code>temp_tablespace</code> and for all staging tables
 # <code>user_tbs</code> for the Postgres <code>default_tablespace</code> and for all non-public (user) objects
 
