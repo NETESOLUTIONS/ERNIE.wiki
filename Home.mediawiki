@@ -23,10 +23,12 @@ Also see [[Operations#Deployment_and_Infrastucture|Deployment and Infrastucture]
 Obtain server DNS names from a team member.
 * OS: CentOS Linux release 7.4.1708 (Core)
 
-# Dev/Prod
+# <code>ernie1</code>
 #* Azure Standard D8s v3: 8 VCPUs, 32 GB RAM
 #* 8 x 1 TB disks + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
-# Analytical Server (on-demand, not backed up, provision from scratch)
+# <code>ernie2</code>
+#* Azure Standard D8s v3: 8 VCPUs, 32 GB RAM
+#* 1 TB disk + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
 # Neo4j Server (on-demamd, restore from the latest backup to provision)
 #* Azure size D16s_v3: 16 VCPUs, 64 GB RAM
 #* 32 GB OS disk of <code>Premium_LRS</code> Azure storage
