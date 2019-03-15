@@ -325,7 +325,7 @@ To check monit status, use <code>sudo monit status</code>.
 
 
 == HDInsight Cluster VM - Optional restricted access ==
-# The following steps are optional based on whether or not you want public access to the Spark cluster
+ The following steps are optional based on whether or not you want public access to the Spark cluster
 === Create Subnet  ===
 # Login to Azure under [[Home#Environments|NETE Azure Pay-As-You-Go subscription]]
 # Go to <code>ERNIE-vnet</code> > <code>Subsnets</code>
