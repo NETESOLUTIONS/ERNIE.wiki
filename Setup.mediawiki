@@ -181,7 +181,7 @@ az vm extension set --publisher Microsoft.Azure.Diagnostics --name LinuxDiagnost
 ```
 * Reference: [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/diagnostic-extension Use Linux Diagnostic Extension to monitor metrics and logs]
 
-== (Dev/Prod) ClamAV ==
+== (ERNIE1) ClamAV ==
 ```Bash
 sudo yum install -y epel-release
 sudo yum install -y clamav-server clamav-data clamav-update clamav-filesystem clamav clamav-scanner-systemd clamav-devel clamav-lib clamav-server-systemd
@@ -222,7 +222,7 @@ To scan files periodically, create a Jenkins jobs, running <code>sudo clamscan -
 
 For more info, see [https://hostpresto.com/community/tutorials/how-to-install-clamav-on-centos-7/ How to Install ClamAV on CentOS 7].
 
-== (Dev/Prod, Analytical Server) Postgres ==
+== (ERNIE1, ERNIE2) Postgres ==
 === Installation ===
 # Install Postgres per [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Install the recipes]
 # Configure per [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Initial_Configuration the recipes]
@@ -248,7 +248,7 @@ Allocate hard drive space and create tablespaces. See [[Database Recipes#Server 
 == (Neo4j Server) Neo4j ==
 * Install Neo4j per [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Installation the Neo4j recipes]
 
-== (Dev/Prod, Analytical Server) Python 3 ==
+== (ERNIE1) Python 3 ==
 * Install [https://docs.anaconda.com/anaconda/install/linux.html Anaconda3 distribution]
 *# Navigate to the link for the most recent version, then download it on the server, e.g. <code>wget https://repo.anaconda.com/archive/Anaconda3-5.3.0-Linux-x86_64.sh</code>
 *# <code>chmod ug+x Anaconda3*.sh</code>
@@ -274,7 +274,7 @@ Allocate hard drive space and create tablespaces. See [[Database Recipes#Server 
 References: 
 # [http://docs.anaconda.com/anaconda/install/linux/ Anaconda Documentation - Installing on Linux]
 
-== (Dev/Prod) Jenkins ==
+== (ERNIE1) Jenkins ==
 * Install Jenkins per [https://github.com/NETESOLUTIONS/tech/wiki/Continuous-Integration-(CI)-and-Continuous-Delivery-(CD)-Recipes#RedHatCentOS_Linux the Jenkins recipes]
 ** Move Jenkins user to the main <code>pardicore</code> group: <code>sudo usermod -g pardicore jenkins</code>
 ** Use <code>/erniedev_data1/jenkins_home</code> as <code>JENKINS_HOME</code>
@@ -289,6 +289,9 @@ References:
 === Jenkins jobs ===
 * Create Jenkins jobs
 * Use Slack integration tokens from the integration created in Slack
+
+== (ERNIE1) Upsource ==
+* Install and configure Docker Distribution per the [https://github.com/NETESOLUTIONS/tech/wiki/Code-Review-Systems#JetBrains_Upsource Code Review Systems recipes] using <code>UPSOURCE_HOME=/erniedev_data1/upsource</code>
 
 == Slack Integrations ==
 For the <code>#ernie-notifications</code> channel:
@@ -322,7 +325,6 @@ check system $HOST
 * <code>sudo systemctl start monit</code>
 
 To check monit status, use <code>sudo monit status</code>.
-
 
 == HDInsight Cluster VM - Optional restricted access ==
 
