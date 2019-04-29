@@ -222,11 +222,12 @@ To scan files periodically, create a Jenkins jobs, running <code>sudo clamscan -
 
 For more info, see [https://hostpresto.com/community/tutorials/how-to-install-clamav-on-centos-7/ How to Install ClamAV on CentOS 7].
 
-== (ERNIE1, ERNIE2) Postgres ==
+== (ERNIE2) Postgres ==
 === Installation ===
 # Install Postgres per [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Install the recipes]
 # Configure per [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Initial_Configuration the recipes]
 # Set up [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Linux_Set_Up_User_Access user access]
+# Add <code>postgres</code> user to the <code>erniecore</code> group: <code>sudo usermod -a -G erniecore postgres</code> and restart Postgres
 
 === Default client parameters ===
 * <code>/etc/profile.d/postgres_defaults.sh</code>:
