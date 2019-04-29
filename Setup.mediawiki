@@ -274,7 +274,7 @@ Allocate hard drive space and create tablespaces. See [[Database Recipes#Server 
 References: 
 # [http://docs.anaconda.com/anaconda/install/linux/ Anaconda Documentation - Installing on Linux]
 
-== (ERNIE1) Jenkins ==
+== (ERNIE2) Jenkins ==
 * Install Jenkins per [https://github.com/NETESOLUTIONS/tech/wiki/Continuous-Integration-(CI)-and-Continuous-Delivery-(CD)-Recipes#RedHatCentOS_Linux the Jenkins recipes]
 ** Move Jenkins user to the main <code>pardicore</code> group: <code>sudo usermod -g pardicore jenkins</code>
 ** Use <code>/erniedev_data1/jenkins_home</code> as <code>JENKINS_HOME</code>
@@ -285,6 +285,9 @@ References:
 *** Description: <blockquote>A job name must conform to the following convention: "{module: CG|CT|Derwent|FDA|WoS|CaseStudy|ERNIE}[-{branch}]-{do something}[-{option 1}][-{option 2}]". Examples: "CG-update", "CG-mybranch-download-data-GW1". Each word component consists of alphanumerics only. This name pattern can be changed in Configure System.</blockquote>
 *** force existing = on
 * Create an integration in [https://neteteam.slack.com/apps/A0F7VRFKN-jenkins-ci NETE Slack] for Jenkins to post to <code>#ernie-notifications</code>
+* Create a Postgres user: <code>psql -c "CREATE USER jenkins SUPERUSER;"</code>
+* ''For Jenkins jobs to connect locally via Unix sockets''
+** [ ] TODO Transition to <code>pg_read_server_files</code>, </code>pg_write_server_files</code> roles
 
 === Jenkins jobs ===
 * Create Jenkins jobs
