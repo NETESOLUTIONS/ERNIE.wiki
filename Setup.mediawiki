@@ -181,7 +181,7 @@ az vm extension set --publisher Microsoft.Azure.Diagnostics --name LinuxDiagnost
 ```
 * Reference: [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/diagnostic-extension Use Linux Diagnostic Extension to monitor metrics and logs]
 
-== (ERNIE1) ClamAV ==
+== ClamAV ==
 ```Bash
 sudo yum install -y epel-release
 sudo yum install -y clamav-server clamav-data clamav-update clamav-filesystem clamav clamav-scanner-systemd clamav-devel clamav-lib clamav-server-systemd
@@ -222,7 +222,7 @@ To scan files periodically, create a Jenkins jobs, running <code>sudo clamscan -
 
 For more info, see [https://hostpresto.com/community/tutorials/how-to-install-clamav-on-centos-7/ How to Install ClamAV on CentOS 7].
 
-== (ERNIE2) Postgres ==
+== Postgres ==
 === Installation ===
 # Install Postgres per [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Install the recipes]
 # Configure per [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Initial_Configuration the recipes]
@@ -249,7 +249,7 @@ Allocate hard drive space and create tablespaces. See [[Database Recipes#Server 
 == (Neo4j Server) Neo4j ==
 * Install Neo4j per [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Installation the Neo4j recipes]
 
-== (ERNIE1) Python 3 ==
+== Python 3 ==
 * Install [https://docs.anaconda.com/anaconda/install/linux.html Anaconda3 distribution]
 *# Navigate to the link for the most recent version, then download it on the server, e.g. <code>wget https://repo.anaconda.com/archive/Anaconda3-5.3.0-Linux-x86_64.sh</code>
 *# <code>chmod ug+x Anaconda3*.sh</code>
@@ -275,7 +275,7 @@ Allocate hard drive space and create tablespaces. See [[Database Recipes#Server 
 References: 
 # [http://docs.anaconda.com/anaconda/install/linux/ Anaconda Documentation - Installing on Linux]
 
-== (ERNIE2) Jenkins ==
+== Jenkins ==
 * Install Jenkins per [https://github.com/NETESOLUTIONS/tech/wiki/Continuous-Integration-(CI)-and-Continuous-Delivery-(CD)-Recipes#RedHatCentOS_Linux the Jenkins recipes]
 ** Move Jenkins user to the main <code>pardicore</code> group: <code>sudo usermod -g pardicore jenkins</code>
 ** Use <code>/erniedev_data1/jenkins_home</code> as <code>JENKINS_HOME</code>
@@ -294,7 +294,7 @@ References:
 * Create Jenkins jobs
 * Use Slack integration tokens from the integration created in Slack
 
-== (ERNIE1) Upsource ==
+== Upsource ==
 * Install and configure Docker Distribution per the [https://github.com/NETESOLUTIONS/tech/wiki/Code-Review-Systems#JetBrains_Upsource Code Review Systems recipes] using <code>UPSOURCE_HOME=/erniedev_data1/upsource</code>
 
 == Slack Integrations ==
@@ -309,7 +309,7 @@ For the <code>#ernie-notifications</code> channel:
 *# Save
 
 == monit ==
-* <code>sudo yum install monit</code>
+* <code>sudo yum install -y monit</code>
 * Customize [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monitrc /etc/monitrc]. This file should be owned by <code>root</code>: when doing <code>sudo cp</code> make sure to omit <code>-p</code>.
 ** Set mail alerts to go to Slack
 ** Set server resource taxing alerts:
@@ -322,10 +322,10 @@ check system $HOST
   if swap usage > 25% then alert
 ```
 * Set service alerts in <code>/etc/monit.d/</code> for services running on each server:
-*# [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Postgres/etc/monit.d/postgres-9.6.conf Postgres]
-*# [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Neo4j/etc/monit.d/neo4j.conf Neo4j]
-*# [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Solr/etc/monit.d/solr.conf Solr]
+*# [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Postgres/etc/monit.d/postgres-11.conf Postgres]
 *# [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Jenkins/etc/monit.d/jenkins.conf Jenkins]
+*# (Neo4j Server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Neo4j/etc/monit.d/neo4j.conf Neo4j]
+*# (Solr Server) [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Solr/etc/monit.d/solr.conf Solr]
 * <code>sudo systemctl start monit</code>
 
 To check monit status, use <code>sudo monit status</code>.
