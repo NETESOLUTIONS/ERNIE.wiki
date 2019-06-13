@@ -11,13 +11,13 @@ Welcome to the ERNIE Wiki!
 
 Also see [[Operations#Deployment_and_Infrastucture|Deployment and Infrastucture]].
 
-== Environments ==
+== Infrastructure ==
+ERNIE has a single Dev/Prod environment. Access to all servers is limited to SSH (port 22). Services running on other ports can be accessed over [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Config/SSH%20Tunnel%20Manager SSH tunnels].
+* [http://localhost:58081/ ERNIE Jenkins (tunneled)]
 * [https://netesolutions.github.io/ERNIE/ Public website] (GitHub Pages)
 * Hosting at Microsoft Azure ([https://portal.azure.com/#blade/HubsExtension/ResourceMenuBlade/overview/id/%2Fsubscriptions%2Fefbef82a-58a0-4853-bad2-3bdc1236ec8f NETE Azure Pay-As-You-Go subscription])
 * [https://portal.azure.com Azure Dashboard]
 * [http://storageexplorer.com Microsoft Azure Storage Explorer application]
-* ERNIE has a single Dev/Prod environment
-* Access to all servers is limited to SSH (port 22). Services running on other ports can be accessed over [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Config/SSH%20Tunnel%20Manager SSH tunnels].
 
 === Servers ===
 Obtain server DNS names from a team member.
