@@ -244,7 +244,9 @@ Allocate hard drive space and create tablespaces. See [[Database Recipes#Server 
 # <code>{module}_tbs</code> per each module
 # <code>index_tbs</code> for all indexes
 # <code>temp_tbs</code> for the Postgres <code>temp_tablespace</code> and for all staging tables
-# <code>user_tbs</code> for the Postgres <code>default_tablespace</code> and for all non-public (user) objects
+# <code>user_tbs</code> for the Postgres <code>default_tablespace</code> and for non-public (user) objects
+# <code>betausers_tbs</code> for non-public (user) objects
+# <code>ernie1_museum_tbs</code> for the data moved from ERNIE1
 
 == (Neo4j Server) Neo4j ==
 * Install Neo4j per [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Installation the Neo4j recipes]
