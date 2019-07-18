@@ -10,7 +10,7 @@ sudo systemctl stop jenkins
 sudo yum update -y jenkins
 sudo systemctl start jenkins
 # Re-enabling monit shortly after start can crash Jenkins
-wait 30
+sleep 30
 sudo monit monitor jenkins
 ```
 
