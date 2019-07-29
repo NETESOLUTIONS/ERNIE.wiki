@@ -17,6 +17,9 @@ sudo monit monitor jenkins
 === monit ===
 * Update: <code>sudo yum update -y monit</code>
 
+=== Upsource ===
+* See [https://github.com/NETESOLUTIONS/tech/wiki/Code-Review-Systems#Docker_Distribution-2 Code Review Systems]
+
 === On-call duties ===
 Triage of problems is a primary responsibility of an on-call team member. These include:
 # Scheduled job failures. Exclude ad-hoc builds launched manually by developers.
