@@ -35,9 +35,8 @@ See the entire technical stack below along with the reasoning behind choosing pa
 * Developers' IDE: [https://github.com/NETESOLUTIONS/tech/wiki/Database-Tools#JetBrains_DataGrip_or_IntelliJ_IDEA_Ultimate DataGrip]
 * SSH tunneling: (Mac) [https://www.tynsoe.org/v2/stm SSH Tunnel Manager]
 * Tickets: [https://github.com/NETESOLUTIONS/tech/wiki/Issue-(Ticket)-Management-Recipes#JIRA JIRA]
-* [ ] TODO. Automated Testing: George will develop queries to be tested using Jenkins and TAP. 
+* Automated Testing:
 ** [http://pgtap.org pgTap]
-** [http://use.perl.org/use.perl.org/_jdavidb/journal/30641.html PL/SQL TAP]
 ** [https://wiki.jenkins.io/display/JENKINS/TAP+Plugin Jenkins TAP Plugin]
 * Anti-virus: <code>ClamAV</code>
 
