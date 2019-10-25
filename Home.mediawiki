@@ -19,8 +19,9 @@ Also see [[Operations#Deployment_and_Infrastucture|Deployment and Infrastucture]
 
 == Infrastructure ==
 ERNIE has a single Dev/Prod environment. Access to all servers is limited to SSH (port 22). Services running on other ports can be accessed over [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Config/SSH%20Tunnel%20Manager SSH tunnels].
-* [http://localhost:58080/ ERNIE Jenkins (tunneled to post 8080)]
-* [http://localhost:4287/ ERNIE Upsource (tunneled to port 4287)]
+* [http://localhost:58080 ERNIE Jenkins (tunneled to post 8080)]
+* [http://localhost:57474 ERNIE Neo4j (tunneled to post 7474)]
+* [http://localhost:4287 ERNIE Upsource (tunneled to port 4287)]
 * [https://netesolutions.github.io/ERNIE/ Public website] (GitHub Pages)
 * Hosting at Microsoft Azure ([https://portal.azure.com/#blade/HubsExtension/ResourceMenuBlade/overview/id/%2Fsubscriptions%2Fefbef82a-58a0-4853-bad2-3bdc1236ec8f NETE Azure Pay-As-You-Go subscription])
 * [https://portal.azure.com Azure Dashboard]
@@ -33,7 +34,7 @@ Obtain server DNS names from a team member.
 # <code>ernie2</code>
 #* Azure Standard D8s v3: 8 VCPUs, 32 GB RAM
 #* 1 TB disk + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
-# Neo4j Server (on-demamd, restore from the latest backup to provision)
+# Neo4j Server
 #* Azure size D16s_v3: 16 VCPUs, 64 GB RAM
 #* 32 GB OS disk of <code>Premium_LRS</code> Azure storage
 # Solr Server (on-demand, restore from the latest backup to provision)
