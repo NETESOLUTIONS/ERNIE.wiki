@@ -250,6 +250,7 @@ Allocate hard drive space and create tablespaces. See [[Database Recipes#Server 
 
 == (Neo4j Server) Neo4j ==
 * Install Neo4j per [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Installation the Neo4j recipes]
+* Add <code>neo4j</code> user to the core group: <code>sudo usermod -a -G erniecore neo4j</code>
 
 == Python 3 ==
 * Install [https://docs.anaconda.com/anaconda/install/linux.html Anaconda3 distribution]
