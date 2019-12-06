@@ -6,9 +6,7 @@ See [https://github.com/NETESOLUTIONS/ERNIE_private/wiki ERNIE private team Wiki
 * Setup
 ** SSH
 ** Yubikey
-* Operations
-** User Provisioning
-** Security Practices
+* Operational Runbook
 
 == Big Picture ==
 [[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram.png]]
