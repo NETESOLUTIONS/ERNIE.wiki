@@ -1,5 +1,5 @@
 == Operational Procedures ==
-* [https://github.com/NETESOLUTIONS/ERNIE_Private/wiki#User_Provisioning User Provisioning]
+* See [https://github.com/NETESOLUTIONS/ERNIE_private/wiki#Operations Operations] (private project Wiki)
 
 === Jenkins ===
 ==== Update ====
