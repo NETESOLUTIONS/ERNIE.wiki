@@ -306,10 +306,10 @@ For the <code>#ernie-notifications</code> channel:
 # [https://neteteam.slack.com/apps/A0F81496D-email Create an email integration] for [[Setup#monit|monit]]
 # Add [https://neteteam.slack.com/apps/A8GBNUWU8-github GitHub Slack app]. In the channel: <code>/github subscribe NETESOLUTIONS/ERNIE</code>
 # JIRA integration: JIRA Administration > Projects > ERNIE > Slack integration >
-*# Add Team > NETEtysons
-*# Configure > Channel = <code>#pardi-notifications</code>
-*# Configure > Trigger events: = <code>Issue Created,Issue Updated,Issue Assigned,Issue Resolved,Issue Closed,Issue Commented,Issue Reopened,Issue Deleted,Issue Moved,TO DO,In Progress,Done</code>
-*# Save
+#* Add Team > NETEtysons
+#* Configure > Channel = <code>#ernie-notifications</code>
+#* Configure > Trigger events: = <code>Issue Created,Issue Updated,Issue Assigned,Issue Resolved,Issue Closed,Issue Commented,Issue Reopened,Issue Deleted,Issue Moved,TO DO,In Progress,Done</code>
+#* Save
 
 == monit ==
 * <code>sudo yum install -y monit</code>
