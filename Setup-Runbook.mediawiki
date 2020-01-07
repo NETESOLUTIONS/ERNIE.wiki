@@ -249,7 +249,7 @@ Allocate hard drive space and create tablespaces. See [[Database Recipes#Server 
 # <code>ernie1_museum_tbs</code> for the data moved from ERNIE1
 
 == (Neo4j Server) Neo4j ==
-* Install Neo4j per [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Installation the Neo4j recipes]
+* Install Neo4j per [https://github.com/NETESOLUTIONS/tech/wiki/Neo4j-Recipes#Red_HatCentOS_Linux the Neo4j recipes]
 * Add <code>neo4j</code> user to the core group: <code>sudo usermod -a -G erniecore neo4j</code>
 
 == Python 3 ==
