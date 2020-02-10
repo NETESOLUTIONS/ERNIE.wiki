@@ -74,7 +74,7 @@ References:
 # Increaase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
 # Create the core team group: <code>sudo groupadd erniecore</code>
 # [ ] TBD. Create end user group: <code>sudo groupadd ernieusers</code>
-# [ ] TBD. [https://github.com/NETESOLUTIONS/ERNIE_private/wiki#User_Provisioning Create core team Linux users] and add <code>ernie_admin</code> and core team users to the <code>erniecore</code> and <code>wheel</code> groups.
+# [https://github.com/NETESOLUTIONS/ERNIE_private/wiki#User_Provisioning Create core team Linux users] and add <code>ernie_admin</code> and core team users to the <code>erniecore</code> (as the primary group) and <code>wheel</code>.
 # Configure PAM
 #* <code>sudo yum install -y google-authenticator</code>
 #* Upload and copy [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Linux/etc/pam.d/ PAM config files] to <code>/etc/pam.d/</code>
