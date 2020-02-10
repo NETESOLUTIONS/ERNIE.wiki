@@ -63,12 +63,15 @@ References:
 * [https://github.com/Microsoft/omi/issues/514 Azure OMI user automatically created]
 
 ==== Utilities ====
+
 * PCRE grep: <code>sudo yum install -y pcre-tools</code>
 * GNU Parallel: <code>sudo yum install -y parallel</code>
 * <code>jq</code>: <code>sudo yum install -y jq</code>
-* FTP Client lftp: <code>sudo yum install -y lftp</code>
-* <code>sudo yum install nano</code>
+* <code>csvtool</code>: <code>sudo yum install -y ocaml-csv</code>
+* <code>lftp</code>, an FTP client: <code>sudo yum install -y lftp</code>
+* <code>sudo yum install -y nano</code>
 ** ''Some people don't use emacs nor vi''
+* <code>glances</code>, a system monitoring tool : <code>sudo yum install -y glances</code>
 
 ==== Configure authentication, groups and users ====
 # Increaase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
