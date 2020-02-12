@@ -67,7 +67,6 @@ References:
 * PCRE grep: <code>sudo yum install -y pcre-tools</code>
 * GNU Parallel: <code>sudo yum install -y parallel</code>
 * <code>jq</code>: <code>sudo yum install -y jq</code>
-* <code>csvtool</code>: <code>sudo yum install -y ocaml-csv</code>
 * <code>lftp</code>, an FTP client: <code>sudo yum install -y lftp</code>
 * <code>sudo yum install -y nano</code>
 ** ''Some people don't use emacs nor vi''
