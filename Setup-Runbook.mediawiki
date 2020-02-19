@@ -56,20 +56,14 @@ sudo yum install -y azure-cli
 sudo yum install -y epel-release
 
 ## Add the elrepo ##
+# Latest Linux kernel updates
+
 sudo rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
 sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
-```
 
-References:
-* [https://docs.microsoft.com/en-us/windows-server/administration/linux-package-repository-for-microsoft-software Linux Software Repository for Microsoft Products]
-* [https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest Azure CLI]
-* [https://github.com/Microsoft/omi/issues/514 Azure OMI user automatically created]
+## Add the Open Fusion repo ##
+# GNU Parallel updates beyond v20160222 (as of February 2020), which is a very old version 
 
-==== GNU Parallel ====
-
-* Add the Open Fusion repo:
-** ''The default CentOS repos have v20160222, as of February 2020, which is a very old version.''
-```Bash
 sudo rpm --import http://repo.openfusion.net/RPM-GPG-KEY-openfusion
 
 { cat <<'HEREDOC'
@@ -81,6 +75,14 @@ gpgcheck=1
 HEREDOC
 } | sudo tee /etc/yum.repos.d/OpenFusion.repo
 ```
+
+References:
+* [https://docs.microsoft.com/en-us/windows-server/administration/linux-package-repository-for-microsoft-software Linux Software Repository for Microsoft Products]
+* [https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest Azure CLI]
+* [https://github.com/Microsoft/omi/issues/514 Azure OMI user automatically created]
+
+==== GNU Parallel ====
+
 * <code>sudo yum install -y parallel</code>
 
 ==== Utilities ====
