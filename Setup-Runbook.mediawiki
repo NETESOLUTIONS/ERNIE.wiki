@@ -1,4 +1,5 @@
 == Azure ==
+
 * Create the <code>ERNIE</code> Azure Resource Group
 * Create the <code>ERNIE-LRS</code> Recovery Service Vault
 ** Properties > Backup Configuration > Update > Storage replication type = Locally-redundant
@@ -8,6 +9,7 @@
 
 == Linux VM ==
 === Create Azure VM ===
+
 # Login to Azure under [[Home#Environments|NETE Azure Pay-As-You-Go subscription]]
 # Add a VM:
 # Basic
@@ -28,6 +30,7 @@
 
 === Setup Linux ===
 ==== Customize ====
+
 ```Bash
 ## Update OMI to 1.4.2-3+ ##
 sudo rpm -Uvh https://packages.microsoft.com/config/rhel/7/packages-microsoft-prod.rpm
@@ -62,10 +65,27 @@ References:
 * [https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest Azure CLI]
 * [https://github.com/Microsoft/omi/issues/514 Azure OMI user automatically created]
 
+==== GNU Parallel ====
+
+* Add the Open Fusion repo:
+** ''The default CentOS repos have v20160222, as of February 2020, which is a very old version.''
+```Bash
+sudo rpm --import http://repo.openfusion.net/RPM-GPG-KEY-openfusion
+
+{ cat <<'HEREDOC'
+[OpenFusion]
+name=Open Fusion
+baseurl=http://repo.openfusion.net/centos7-x86_64
+enabled=1
+gpgcheck=1
+HEREDOC
+} | sudo tee /etc/yum.repos.d/OpenFusion.repo
+```
+* <code>sudo yum install -y parallel</code>
+
 ==== Utilities ====
 
 * PCRE grep: <code>sudo yum install -y pcre-tools</code>
-* GNU Parallel: <code>sudo yum install -y parallel</code>
 * <code>jq</code>: <code>sudo yum install -y jq</code>
 * <code>lftp</code>, an FTP client: <code>sudo yum install -y lftp</code>
 * <code>sudo yum install -y nano</code>
@@ -73,6 +93,7 @@ References:
 * <code>glances</code>, a system monitoring tool : <code>sudo yum install -y glances</code>
 
 ==== Configure authentication, groups and users ====
+
 # Increaase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
 # Create the core team group: <code>sudo groupadd erniecore</code>
 # [ ] TBD. Create end user group: <code>sudo groupadd ernieusers</code>
