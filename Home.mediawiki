@@ -33,7 +33,7 @@ Obtain server DNS names from a team member.
 #* Azure Standard D8s v3: 8 VCPUs, 32 GB RAM
 #* 1 TB disk + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
 # <code>ernie-neo4j</code>
-#* Azure size E16s_v3: 16 VCPUs, 128 GB RAM
+#* Azure size D16s_v3: 16 VCPUs, 64 GB RAM
 #* 1 TB disk + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
 # Solr Server (on-demand, restore from the latest backup to provision)
 #* Azure Standard DS4: 8 VCPUs, 28 GB RAM
