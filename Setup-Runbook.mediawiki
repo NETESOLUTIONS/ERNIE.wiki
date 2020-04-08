@@ -280,17 +280,15 @@ Allocate hard drive space and create tablespaces. See [[Database Recipes#Server 
 == Python 3 ==
 
 * Install [https://docs.anaconda.com/anaconda/install/linux.html Anaconda3 distribution]
-*# Navigate to the link for the most recent version, then download it on the server, e.g. <code>wget https://repo.anaconda.com/archive/Anaconda3-5.3.0-Linux-x86_64.sh</code>
+*# Navigate to the link for the most recent version, then download it on the server, e.g. <code>wget https://repo.continuum.io/archive/Anaconda3-2018.12-Linux-x86_64.sh</code>
 *# <code>chmod ug+x Anaconda3*.sh</code>
 *# <code>sudo ./Anaconda3*.sh</code>
 *# Accept the license agreement
 *# Enter the following location: <code>/anaconda3</code>
-*# Enter defaults in other prompts and finish installation
-*# <code>sudo /anaconda3/bin/pip install --upgrade pip</code>
+*# Enter defaults in other prompts, no to install Visual Studio Code and finish installation
 * Set up environment:
-*# Upload [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Python/etc/profile.d/env_anaconda_python3.sh configuration script] to the server and copy it to <code>/etc/profile.d/</code>
-*# <code>sudo chmod o+r /etc/profile.d/*.sh</code>
-*# Re-login or source the config script
+*# <code>sudo alternatives --install /usr/local/bin/python python /usr/bin/python2.7 1</code>
+*# <code>sudo alternatives --install /usr/local/bin/python python /anaconda3/bin/python 2</code>
 * Install modules:
 ** <code>sudo /anaconda3/bin/pip install psycopg2</code>
 ** <code>sudo /anaconda3/bin/pip install pandas</code>
