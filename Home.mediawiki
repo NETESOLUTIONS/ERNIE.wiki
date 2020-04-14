@@ -7,6 +7,7 @@ See [https://github.com/NETESOLUTIONS/ERNIE_private/wiki ERNIE private team Wiki
 ** SSH
 ** Yubikey
 * Operational Runbook
+* Markov Clusteringf
 
 == Big Picture ==
 [[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram.png]]
