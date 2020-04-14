@@ -7,7 +7,7 @@ See [https://github.com/NETESOLUTIONS/ERNIE_private/wiki ERNIE private team Wiki
 ** SSH
 ** Yubikey
 * Operational Runbook
-* Markov Clustering
+
 
 == Big Picture ==
 [[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram.png]]
@@ -53,6 +53,8 @@ The servers are accessible over the Internet using SSH keys and two-factor authe
 #* You should be first prompted for the SSH key passphrase (which could be stored in Mac keychain).
 #* Then you should be prompted for "Verification code". Enter code from Google Authenticator.
 # From now on you can connect as usual: <code>ssh {user}@{server}</code>.
+
+=== Markov Clustering ===
 
 == About this Wiki ==
 * This Wiki runs on [https://help.github.com/articles/about-github-wikis GitHub Wiki engine] that supports 9 types of Wiki markup. The convention is to use [https://www.mediawiki.org/wiki/Help:Formatting MediaWiki markup] which is the one that should be most familiar to team members.
