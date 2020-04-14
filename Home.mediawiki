@@ -55,6 +55,8 @@ The servers are accessible over the Internet using SSH keys and two-factor authe
 # From now on you can connect as usual: <code>ssh {user}@{server}</code>.
 
 === Markov Clustering ===
+We are exploring the use of Markov Clustering for community detection in citation data. An appropriate citation is
+[http://micans.org/mcl/lit/svdthesis.pdf.gz]. Apart from the source code in C distributed by van Dongen, implemntations in R (MCL package) and Python (markov_clustering) are also available. 
 
 == About this Wiki ==
 * This Wiki runs on [https://help.github.com/articles/about-github-wikis GitHub Wiki engine] that supports 9 types of Wiki markup. The convention is to use [https://www.mediawiki.org/wiki/Help:Formatting MediaWiki markup] which is the one that should be most familiar to team members.
