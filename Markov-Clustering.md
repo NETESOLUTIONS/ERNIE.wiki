@@ -32,6 +32,10 @@ The resultant output can be easily inhaled into R and converted to a list where 
 <code>df <- readLines('dump.data.mci.I14')</code>.  
  <code>list <- lapply(df, function(x) scan(text = x, what = character(), quiet = TRUE))</code>. 
 
+Checking that your input graph is symmetric. Use the following syntax. The output is a file named check that should have the same dimensions in the header as the source file.
+
+<code>mcxi /matrix.mci lm tp -1 mul add /check wm</code>
+
 Minor Note: I was using scp (bigint) as labels and the R version didn't like it so I prefixed each scp with the letter **'a'** to ensure that it was treated a string and just carried the practice over into the C version.
 
 For everything else RTFM. It's a little cryptic- even the author acknowledges this. *A remark on the sloppy naming conventions used for mcl and its sibling utilities may be in order here. The prefix mcx is used for generic matrix functionality, the prefix clm is used for generic cluster functionaliy. The utility mcx is a general purpose interpreter for manipulating matrices (and grahps, sets, and clusterings). The set of all mcl siblings (cf. mclfamily) is loosely refered to as the mcl family, which makes use of the mcl libraries (rather than the mcx libraries). The full truth is even more horrible, as the mcl/mcx prefix conventions used in the C source code follow still other rules.*
