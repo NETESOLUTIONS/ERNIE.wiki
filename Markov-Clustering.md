@@ -4,7 +4,7 @@ We are exploring the use of Markov Clustering for community detection in citatio
 However, at a high level:
 
 1. Download the latest version of the software, unpack the .gz file with <code>tar -xvcf</code>
-2. Navigate to the mcl-* directory and type ```./configure```. After that type ```make install```. 
+2. Navigate to the mcl-* directory and type <code>./configure</code>. After that <code>make install</code>. 
 
 The package compiled with two Warnings on OSX 10.15.4 (Apple has advice on how to delve deeper) and loads various executables into /Users/your_user_id/local/bin (I have admin privileges so I didn't use sudo) so you have create aliases and/or EXPORT PATH. On our CentoS 7.x server, I used sudo make install and the package compiled without error or warnings into /usr/local/bin. 
 
