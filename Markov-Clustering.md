@@ -25,7 +25,7 @@ Finally you can get some eval data by running clm in info and mode on input and 
 
 <code>clm  info x.mci out.x.mci.I24</code>
 
-To convert back from matrix format to labels one uses **mcxdump**. For example...
+To convert back from matrix format to labels one uses **mcxdump**. For example,
 <code>mcxdump -icl out.top_sfweights.mci.I20 -tabr top_sfweights.tab -o dump.data.mci.I14</code> 
 
 Minor Note: I was using scp (bigint) as labels and the R version didn't like it so I prefixed each scp with the letter **'a'** to ensure that it was treated a string and just carried the practice over into the C version.
