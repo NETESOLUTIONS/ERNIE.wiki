@@ -1,1 +1,27 @@
-asd
+asd=== Markov Clustering ===
+We are exploring the use of Markov Clustering for community detection in citation data. The appropriate citation is [http://micans.org/mcl/lit/svdthesis.pdf.gz]. Apart from the source code in C distributed by van Dongen, implementations in R (MCL package) and Python (markov_clustering) are also available. Documentation for the C and R versions doesn't sync very well, so our preferred method should be to use van Dongen's code. Reading the documentation on the [http://micans.org/] is not only sensible, it's *essential*. However, at high level...
+# Download the latest version of the software, unpack the .gz file with ```tar -xvcf``` 
+# Navigate to the mcl-* directory and type ```./configure```. After that type ```make install```. 
+
+The package compiled with two Warnings on OSX 10.15.4 (Apple has advice on how to delve deeper) and loads various executables into /Users/your_user_id/local/bin (I have admin privileges so I didn't use sudo) so you have create aliases and/or EXPORT PATH. On our CentoS 7.x server, I used sudo make install and the package compiled without error or warnings into /usr/local/bin. 
+
+# Input file formats. The easy way is to generate a two column edgelist using labels and add an optional third column of edge-weights. Headers should not be included as far as I can tell (I don't know whether one can have commented headers). For such a file:
+
+<code>mcl input_file.abc --abc -o out.input_file</code>  (the file extension doesn't have to include abc) should get your first run working. The output is a file where each line is a cluster of tab-separated labels. 
+
+The more complicated way but more useful eventually is to use native mode format. For that you convert abc format to matrix format using mcxload
+
+<code>mcxload --stream-mirror -abc data1.txt -o data1.mci -write-tab data1.tab</code> 
+
+In the command above, data1.txt (abc format) is converted to data1.mci (native or matrix format) along with a dictionary that allows reconversion to labels (data1.tab).
+
+To run mcl on native files skip the --abc flag. 
+
+<code>mcl data.mci -I 1.4</code> (inflation parameter of 1.4 would result in an output file out.x.mci.I24.
+Finally you can get some eval data by running clm on input and output files as in 
+
+<code>clm  info x.mci out.x.mci.I24</code>
+
+# Minor Note: I was using scp (bigint) as labels and the R version didn't like it so I prefixed each scp with the letter a to ensure that it was treated a string and just carried the practice over into C version.
+
+For everything else RTFM.
