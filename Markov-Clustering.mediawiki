@@ -6,9 +6,9 @@ We are exploring the use of Markov Clustering via the MCL algorithm for communit
   
 3. Then <code>make install</code>. 
 
-The package compiled with two Warnings on OSX 10.15.4 (Apple has advice on how to delve deeper but our reference environment is CentOS so I didn;t do anything about this) and loads various executables into /Users/your_user_id/local/bin (I have admin privileges so I didn't use sudo) so you have create aliases and/or EXPORT PATH. On our CentoS 7.x server, I used sudo make install and the package compiled without error or warnings into /usr/local/bin. 
+The package compiled with two Warnings on OSX 10.15.4 (Apple has advice on how to delve deeper but our reference environment is CentOS so I didn;t do anything about this) and loads various executables into /Users/your_user_id/local/bin (I have admin privileges so I didn't use sudo) so you have create aliases and/or EXPORT PATH. On our CentoS 7.x server, I used <code>sudo make install</code> and the package compiled without error or warnings into */usr/local/bin*. 
 
-1. Input file formats. The easy way is to generate a two column edgelist using labels and add an optional third column of edge-weights. Thus, I exported tsv files from an edge list in R. Headers should not be included as far as I can tell (I don't know whether one can have commented headers). For such a file:
+Input file formats. The easy way is to generate a two column edgelist using labels and add an optional third column of edge-weights. Thus, I exported tsv files from an edge list in R. Headers should not be included as far as I can tell (I don't know whether one can have commented headers). For such a file:
 
 <code>mcl input_file.abc --abc -o out.input_file</code> should get your first run working (the file extension doesn't have to be abc and can be named anything sensible) s. The output is a file where each line is a cluster of tab-separated labels. 
 
