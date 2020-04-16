@@ -27,7 +27,7 @@ To convert back from matrix format to labels one uses **mcxdump**. For example,
 
 <code>mcxdump -icl out.top_sfweights.mci.I20 -tabr top_sfweights.tab -o dump.data.mci.I14</code> 
 
-The resultant output can be easily inhaled into R and interpreted in the original context of the problem.
+The resultant output can be easily inhaled into R and converted to a list where each elemengt is a vector of labels corresponding to the contents of a cluster and thus, easy to interpret in the original context of the problem.
 
 <code>df <- readLines('dump.data.mci.I14')</code>.  
  <code>list <- lapply(df, function(x) scan(text = x, what = character(), quiet = TRUE))</code>. 
