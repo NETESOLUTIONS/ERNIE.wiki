@@ -31,8 +31,8 @@ To convert back from matrix format to labels one uses **mcxdump**. For example,
 
 The resultant output can be easily inhaled into R and interpreted in the original context of the problem.
 
-<code>df <- readLines('dump.data.mci.I14')</code>
-<code>list <- lapply(df, function(x) scan(text = x, what = character(), quiet = TRUE))</code>
+<code>df <- readLines('dump.data.mci.I14')</code>. 
+<code>list <- lapply(df, function(x) scan(text = x, what = character(), quiet = TRUE))</code>. 
 
 Minor Note: I was using scp (bigint) as labels and the R version didn't like it so I prefixed each scp with the letter **'a'** to ensure that it was treated a string and just carried the practice over into the C version.
 
