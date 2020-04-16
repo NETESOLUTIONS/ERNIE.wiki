@@ -1,7 +1,10 @@
-asd=== Markov Clustering ===
-We are exploring the use of Markov Clustering for community detection in citation data. The appropriate citation is [http://micans.org/mcl/lit/svdthesis.pdf.gz]. Apart from the source code in C distributed by van Dongen, implementations in R (MCL package) and Python (markov_clustering) are also available. Documentation for the C and R versions doesn't sync very well, so our preferred method should be to use van Dongen's code. Reading the documentation on the [http://micans.org/] is not only sensible, it's *essential*. However, at high level...
-# Download the latest version of the software, unpack the .gz file with ```tar -xvcf``` 
-# Navigate to the mcl-* directory and type ```./configure```. After that type ```make install```. 
+=== Markov Clustering ===
+We are exploring the use of Markov Clustering for community detection in citation data. The appropriate citation is [http://micans.org/mcl/lit/svdthesis.pdf.gz]. Apart from the source code in C distributed by van Dongen, implementations in R (MCL package) and Python (markov_clustering) are also available. Documentation for the C and R versions doesn't sync very well, so our preferred method should be to use van Dongen's code. Reading the documentation on the [http://micans.org/] is not only sensible, it's *essential*. 
+
+However, at a high level:
+
+1. Download the latest version of the software, unpack the .gz file with <code>tar -xvcf</code>
+2. Navigate to the mcl-* directory and type ```./configure```. After that type ```make install```. 
 
 The package compiled with two Warnings on OSX 10.15.4 (Apple has advice on how to delve deeper) and loads various executables into /Users/your_user_id/local/bin (I have admin privileges so I didn't use sudo) so you have create aliases and/or EXPORT PATH. On our CentoS 7.x server, I used sudo make install and the package compiled without error or warnings into /usr/local/bin. 
 
