@@ -8,20 +8,20 @@ However, at a high level:
 
 The package compiled with two Warnings on OSX 10.15.4 (Apple has advice on how to delve deeper) and loads various executables into /Users/your_user_id/local/bin (I have admin privileges so I didn't use sudo) so you have create aliases and/or EXPORT PATH. On our CentoS 7.x server, I used sudo make install and the package compiled without error or warnings into /usr/local/bin. 
 
-# Input file formats. The easy way is to generate a two column edgelist using labels and add an optional third column of edge-weights. Headers should not be included as far as I can tell (I don't know whether one can have commented headers). For such a file:
+1. Input file formats. The easy way is to generate a two column edgelist using labels and add an optional third column of edge-weights. Thus, I exported tsv files from an edge list in R. Headers should not be included as far as I can tell (I don't know whether one can have commented headers). For such a file:
 
-<code>mcl input_file.abc --abc -o out.input_file</code>  (the file extension doesn't have to include abc) should get your first run working. The output is a file where each line is a cluster of tab-separated labels. 
+<code>mcl input_file.abc --abc -o out.input_file</code> should get your first run working (the file extension doesn't have to be abc and can be named anything sensible) s. The output is a file where each line is a cluster of tab-separated labels. 
 
-The more complicated way but more useful eventually is to use native mode format. For that you convert abc format to matrix format using mcxload
+The more complicated way, but more useful eventually, is to use native mode format. For that you convert abc format to matrix format using mcxload
 
 <code>mcxload --stream-mirror -abc data1.txt -o data1.mci -write-tab data1.tab</code> 
 
 In the command above, data1.txt (abc format) is converted to data1.mci (native or matrix format) along with a dictionary that allows reconversion to labels (data1.tab).
 
-To run mcl on native files skip the --abc flag. 
+To run mcl on native files skip the --abc flag. Thus, 
 
 <code>mcl data.mci -I 1.4</code> (inflation parameter of 1.4 would result in an output file out.x.mci.I24.
-Finally you can get some eval data by running clm on input and output files as in 
+Finally you can get some eval data by running clm in info and mode on input and output files as in 
 
 <code>clm  info x.mci out.x.mci.I24</code>
 
