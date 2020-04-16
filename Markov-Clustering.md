@@ -25,6 +25,9 @@ Finally you can get some eval data by running clm in info and mode on input and 
 
 <code>clm  info x.mci out.x.mci.I24</code>
 
+To convert back from matrix format to labels one uses **mcxdump**. For example...
+<code>mcxdump -icl out.top_sfweights.mci.I20 -tabr top_sfweights.tab -o dump.data.mci.I14</code> 
+
 Minor Note: I was using scp (bigint) as labels and the R version didn't like it so I prefixed each scp with the letter **'a'** to ensure that it was treated a string and just carried the practice over into the C version.
 
 For everything else RTFM. It's a little cryptic- even the author acknowledges this. *A remark on the sloppy naming conventions used for mcl and its sibling utilities may be in order here. The prefix mcx is used for generic matrix functionality, the prefix clm is used for generic cluster functionaliy. The utility mcx is a general purpose interpreter for manipulating matrices (and grahps, sets, and clusterings). The set of all mcl siblings (cf. mclfamily) is loosely refered to as the mcl family, which makes use of the mcl libraries (rather than the mcx libraries). The full truth is even more horrible, as the mcl/mcx prefix conventions used in the C source code follow still other rules.*
