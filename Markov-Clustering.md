@@ -20,7 +20,7 @@ In the command above, data1.txt (abc format) is converted to data1.mci (native o
 
 To run mcl on native files skip the --abc flag. Thus, 
 
-<code>mcl data.mci -I 1.4</code> (inflation parameter of 1.4 would result in an output file out.x.mci.I24.
+<code>mcl data.mci -I 1.4</code> (inflation parameter of 1.4 would result in an output file **out.x.mci.I24**.
 Finally you can get some eval data by running clm in info and mode on input and output files as in 
 
 <code>clm  info x.mci out.x.mci.I24</code>
