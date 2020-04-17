@@ -96,7 +96,7 @@ References:
 
 ==== Configure authentication, groups and users ====
 
-# Increaase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
+# Increase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
 # Create the core team group: <code>sudo groupadd erniecore</code>
 # [ ] TBD. Create end user group: <code>sudo groupadd ernieusers</code>
 # [https://github.com/NETESOLUTIONS/ERNIE_private/wiki#User_Provisioning Create core team Linux users] and add <code>ernie_admin</code> and core team users to the <code>erniecore</code> (as the primary group) and <code>wheel</code>.
@@ -107,6 +107,7 @@ References:
 # Configure SSH: upload and copy [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Linux/etc/ssh/sshd_config sshd_config] file to <code>/etc/ssh/</code>
 
 ==== Harden Server ====
+
 # Upload [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Security/hardening/ Hardening script files] to the server 
 # Run <code>sudo ./harden_server.sh</code>. 
 #* Warning: it updates Linux kernel and all packages to their latest versions. In the case of a kernel update, it would reboot the server.
@@ -117,8 +118,10 @@ References:
 * Set up [https://github.com/NETESOLUTIONS/ERNIE_Private/wiki#Set_up_System_Accounts SSH for System Accounts]
 
 === Add storage ===
+
 For each additional disk:
-# Attach it via <code>az vm disk attach -g PARDI --vm-name {myVM} --disk {myDataDisk} --new --size-gb {size}</code>.
+# Create it in Azure Portal
+# Attach it via <code>az vm disk attach -g ERNIE --vm-name {myVM} --disk {myDataDisk} --new --size-gb {size}</code>.
 # The disk should appear as a device. Find it in <code>sudo -i blkid</code> and copy disk UUID.
 # Mount the new disk, e.g. <code>sudo mount /dev/sdg1 /pardidata5</code>
 # Add the disk UUID to <code>/etc/fstab</code>. For example, add the following line:
