@@ -115,10 +115,8 @@ References:
 === Add storage ===
 
 For each additional disk:
-# Create it in Azure Portal
-# Attach it via <code>az vm disk attach -g ERNIE --vm-name {myVM} --disk {myDataDisk} --new --size-gb {size}</code>.
-# The disk should appear as a device. Find it in <code>sudo -i blkid</code> and copy disk UUID.
-# Mount the new disk, e.g. <code>sudo mount /dev/sdg1 /pardidata5</code>
+# Create a new VM drive.
+# [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/attach-disk-portal Partition/format and mount the drive]. If IOPS <= 1000 (e.g. Standard HDD/SDD storage, 1 TB) pick <code>ext4</code> file system, otherwise (e.g. Premium HDD storage, 1 TB) pick <code>XFS</code>. See [https://access.redhat.com/articles/3129891 How to Choose Your Red Hat Enterprise Linux File System] for details.
 # Add the disk UUID to <code>/etc/fstab</code>. For example, add the following line:
 ```
 UUID=43204a4e-48b4-4c44-8db2-bc411fe10da4 /pardidata3        ext4         defaults,nofail                                                                   1  2
