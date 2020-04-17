@@ -15,7 +15,7 @@
 #* Name = <code>ernie-{purpose}</code>
 # Basic
 #* Region = <code>East US 2</code>
-#* Image = <code>CentOS-based 7.7</code>
+#* Image = <code>CIS CentOS Linux 7 Benchmark L1</code>
 #* Select an appropriate server size
 # Disks
 #* Add an appropriate number of premium storage disks
@@ -108,14 +108,6 @@ References:
 #* Upload and copy [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Linux/etc/pam.d/ PAM config files] to <code>/etc/pam.d/</code>
 # Configure system banner: upload and copy [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Linux/etc/issue.net issue.net] file to <code>/etc/</code>
 # Configure SSH: upload and copy [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Linux/etc/ssh/sshd_config sshd_config] file to <code>/etc/ssh/</code>
-
-==== Harden Server ====
-
-# Upload [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Security/hardening/ Hardening script files] to the server 
-# Run <code>sudo ./harden_server.sh</code>. 
-#* Warning: it updates Linux kernel and all packages to their latest versions. In the case of a kernel update, it would reboot the server.
-#* The script automatically makes changes that it can to harden a CentOS server per the Baseline Security Configuration derived from the Center for Internet Security (CIS) Security Benchmarks.
-#* [ ] TODO Implement periodic hardening
 
 ==== (Neo4j Server) SSH for System Accounts ====
 * Set up [https://github.com/NETESOLUTIONS/ERNIE_Private/wiki#Set_up_System_Accounts SSH for System Accounts]
