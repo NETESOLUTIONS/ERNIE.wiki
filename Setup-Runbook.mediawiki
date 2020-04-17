@@ -115,8 +115,9 @@ References:
 === Add storage ===
 
 For each additional disk:
-# Create a new VM drive.
-# [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/attach-disk-portal Partition/format and mount the drive]. If IOPS <= 1000 (e.g. Standard HDD/SDD storage, 1 TB) pick <code>ext4</code> file system, otherwise (e.g. Premium HDD storage, 1 TB) pick <code>XFS</code>. See [https://access.redhat.com/articles/3129891 How to Choose Your Red Hat Enterprise Linux File System] for details.
+# Create a new VM drive in Azure Portal.
+# On the machine: [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/attach-disk-portal partition, format and mount the drive]. 
+#* If IOPS > 1000 (e.g. for Premium HDD storage, 1 TB), use <code>xfs</code>. Otherwise, (e.g. for Standard HDD or SDD storage, 1 TB) use <code>ext4</code> file system. See [https://access.redhat.com/articles/3129891 How to Choose Your Red Hat Enterprise Linux File System] for details.
 # Add the disk UUID to <code>/etc/fstab</code>. For example, add the following line:
 ```
 UUID=43204a4e-48b4-4c44-8db2-bc411fe10da4 /pardidata3        ext4         defaults,nofail                                                                   1  2
