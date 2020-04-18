@@ -3,9 +3,16 @@
 * Create the <code>ERNIE</code> Azure Resource Group
 * Create the <code>ERNIE-LRS</code> Recovery Service Vault
 ** Properties > Backup Configuration > Update > Storage replication type = Locally-redundant
-** Create [[Operations#Azure_VMs|the backup policy]]
+** Create [[https://github.com/NETESOLUTIONS/ERNIE_Private/wiki/Operational-Runbook#Backup|the backup policy]]
 * Create the <code>ernie1-nsg</code> Azure Network Security Group
 * Open port 22 only on the Azure firewall in the Network Security Group settings
+
+=== Security Policy Assignment ===
+
+Security Center > Security policy > {subscription} > View effective policy > {policy assignment} > Parameters >
+* This requires subscription owner privileges
+# Disk encryption should be applied on virtual machines = Disabled
+
 
 == Linux VM ==
 === Create Azure VM ===
