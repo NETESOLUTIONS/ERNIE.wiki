@@ -8,8 +8,8 @@ See [https://github.com/NETESOLUTIONS/ERNIE_private/wiki ERNIE private team Wiki
 ** Yubikey
 * Operational Runbook
 
-
 == Big Picture ==
+
 [[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram.png]]
 * [https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram.png Image link / zoom-in]
 * Legend:[[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram%20Legend.png]]
@@ -17,23 +17,25 @@ See [https://github.com/NETESOLUTIONS/ERNIE_private/wiki ERNIE private team Wiki
 Also see [[Operations#Deployment_and_Infrastucture|Deployment and Infrastucture]].
 
 == Infrastructure ==
+
 ERNIE has a single Dev/Prod environment. Access to all servers is limited to SSH (port 22). Services running on other ports can be accessed over [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Config/SSH%20Tunnel%20Manager SSH tunnels].
-* [http://localhost:58080 ERNIE Jenkins (tunneled to post 8080)]
-* [http://localhost:57474 ERNIE Neo4j (tunneled to post 7474)]
-* [http://localhost:4287 ERNIE Upsource (tunneled to port 4287)]
+* [http://localhost:58080 ERNIE Jenkins]
+* [http://localhost:57474 ERNIE Neo4j]
+* [http://localhost:4287 ERNIE Upsource]
 * [https://netesolutions.github.io/ERNIE/ Public website] (GitHub Pages)
 * Hosting at Microsoft Azure ([https://portal.azure.com/#blade/HubsExtension/ResourceMenuBlade/overview/id/%2Fsubscriptions%2Fefbef82a-58a0-4853-bad2-3bdc1236ec8f NETE Azure Pay-As-You-Go subscription])
 * [https://portal.azure.com Azure Dashboard]
 * [http://storageexplorer.com Microsoft Azure Storage Explorer application]
 
 === Servers ===
+
 Obtain server DNS names from a team member.
 * OS: CentOS Linux release 7.4.1708 (Core)
 
 # <code>ernie2</code>
 #* Azure Standard D8s v3: 8 VCPUs, 32 GB RAM
 #* 1 TB disk + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
-# <code>ernie-neo4j</code>
+# <code>ernie-neo4j</code> (on-demand, restore from the latest backup to provision)
 #* Azure size D16s_v3: 16 VCPUs, 64 GB RAM
 #* 1 TB disk + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
 # Solr Server (on-demand, restore from the latest backup to provision)
