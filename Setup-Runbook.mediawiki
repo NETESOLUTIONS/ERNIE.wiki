@@ -102,6 +102,7 @@ References:
 * <code>lftp</code>, an FTP client: <code>sudo yum install -y lftp</code>
 * <code>sudo yum install -y nano</code>
 ** ''Some people don't use emacs nor vi''
+* <code>7-Zip</code>: <code>yum install -y p7zip</code>
 * <code>glances</code>, a system monitoring tool : <code>sudo yum install -y glances</code>
 
 ==== Configure authentication, groups and users ====
