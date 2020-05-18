@@ -34,15 +34,16 @@ Obtain server DNS names from a team member.
 
 # <code>ernie2</code>
 #* Azure Standard D8s v3: 8 VCPUs, 32 GB RAM
-#* 1 TB disk + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
+#* 7 x 1 TB disks + the 32 GB OS disk of <code>Premium_LRS</code> Azure storage
 # <code>ernie-neo4j</code> (on-demand, restore from the latest backup to provision)
 #* Azure size D16s_v3: 16 VCPUs, 64 GB RAM
-#* 1 TB disk + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
-# Solr Server (on-demand, restore from the latest backup to provision)
+#* 1 TB disk + the 32 GB OS disk of <code>Premium_LRS</code> Azure storage
+# <code>erniesolr</code> (on-demand, restore from the latest backup to provision)
 #* Azure Standard DS4: 8 VCPUs, 28 GB RAM
-#* 1 TB disk + 32 GB OS disk of <code>Premium_LRS</code> Azure storage
+#* 1 TB disk + the  32 GB OS disk of <code>Premium_LRS</code> Azure storage
 
 === User Access ===
+
 The servers are accessible over the Internet using SSH keys and two-factor authentication with Google Authenticator. Here are the steps to get access:
 # Generate SSH keys, if you don't have them: <code>ssh-keygen -t rsa -b 2048 -C "{your_email}@nete.com"</code>
 # Have your Linux account created.
@@ -55,12 +56,15 @@ The servers are accessible over the Internet using SSH keys and two-factor authe
 #* You should be first prompted for the SSH key passphrase (which could be stored in Mac keychain).
 #* Then you should be prompted for "Verification code". Enter code from Google Authenticator.
 # From now on you can connect as usual: <code>ssh {user}@{server}</code>.
+
 == About this Wiki ==
+
 * This Wiki runs on [https://help.github.com/articles/about-github-wikis GitHub Wiki engine] that supports 9 types of Wiki markup. The convention is to use [https://www.mediawiki.org/wiki/Help:Formatting MediaWiki markup] which is the one that should be most familiar to team members.
 * Advanced help (e.g. how do I make a pre-formatted block inside a numbered list?) could be obtained at [https://meta.wikimedia.org/wiki/Help:Editing_FAQ MediaWiki Editing FAQ]
 * If you prefer, you can use Markdown markup. See [https://help.github.com/categories/wiki GitHub help] or the latest [http://spec.commonmark.org CommonMark spec] for more details on GitHub-Flavored Markdown (GFM). You can use [http://pandoc.org Pandoc] if you need to convert a particular page between MediaWiki and GFM markups.
 
 === Extensions to MediaWiki markup ===
+
 On top of MediaWiki markup, [[GitHub Wiki|https://github.com/github/markup]] performs post-processing extending out-of-the-box MediaWiki capabilities. The following are the differences: 
 # Triple-backquote syntax for code blocks. Syntax highlighting could be done for [https://github.com/github/linguist/blob/master/lib/linguist/languages.yml a wide variety of programming languages]. Some of the languages actually used in the code snippets on this Wiki are:
 #* JSON
@@ -88,6 +92,7 @@ On top of MediaWiki markup, [[GitHub Wiki|https://github.com/github/markup]] per
 #* [https://github.com/gollum/gollum/wiki#subpages Gollum's custom headers] are not supported.
 
 === Differences from MediaWiki and Defects ===
+
 # You can use either page titles (e.g. <code>[[Database Tools]]</code>) or URL/file names (e.g. <code>[[Database-Tools]]</code>) in internal Wiki links.
 # Pure anchor links e.g. <code>[[#SQL Workbench/J]]</code> [https://github.com/isaacs/github/issues/936 are not supported]. Anchor links must include page: e.g. <code>[[Database Tools#SQL_WorkbenchJ]]</code>.
 # [https://github.com/isaacs/github/issues/937 Spaces in anchor names have to be replaced by underscores].
@@ -96,6 +101,7 @@ On top of MediaWiki markup, [[GitHub Wiki|https://github.com/github/markup]] per
 # MediaWiki Categories are not supported
 
 === Conventions ===
+
 * Obsolete pages, information on completed projects and technologies no longer in active use by NETE should be moved to the Archive directory using Git. They still would show up in the list of all pages, but will be rendered with a custom Archive footer to highlight them as archived.
 * Important (as in mandatory) items are highlighted in '''bold'''
 * Variable parts are denoted in single braces. For example: <code>{project directory}</code> should be substituted by the actual project directory that is applicable to you.
@@ -113,6 +119,7 @@ On top of MediaWiki markup, [[GitHub Wiki|https://github.com/github/markup]] per
 ** Completed tasks are removed from Wiki.
 
 === User customizations ===
+
 Do you think that GitHub Wiki content bodies are too narrow and you have to scroll code samples horizontally?
 * [[GitHub toggle wiki sidebar|https://github.com/Mottie/GitHub-userscripts/wiki/GitHub-toggle-wiki-sidebar]] browser user script allows users to toggle hiding of Wiki sidebars and expanding content to the right.
 * [[GitHub Dark Script|https://github.com/StylishThemes/GitHub-Dark-Script]] browser user script allows users to toggle word-wrapping of triple-backquoted code blocks.
