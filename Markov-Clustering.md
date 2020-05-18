@@ -12,7 +12,7 @@ Input file formats. The easy way is to generate a two column edgelist using labe
 
 For such a file:
 
-<code>mcl input_file.abc --abc -o out.input_file</code> should get your first run working (the file extension doesn't have to be abc and can be named anything sensible) s. The output is a file where each line is a cluster of tab-separated labels. 
+<code>mcl input_file.abc --abc -o out.input_file</code> should get your first run working (the file extension doesn't have to be abc and can be named anything sensible like .tsv). The output is a file where each line is a cluster of tab-separated labels. 
 
 The more complicated way, but more useful eventually, is to use native mode format. For that you convert abc format to matrix format using mcxload
 
