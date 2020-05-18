@@ -8,7 +8,7 @@ The package compiled with two Warnings on OSX 10.15.4 (Apple has advice on how t
 
 Input file formats. The easy way is to generate a two column edgelist using labels and add an optional third column of edge-weights. Thus, I exported tsv files from an edge list in R. Headers should not be included as far as I can tell (I don't know whether one can have commented headers), e.g.
 
-<code>> write.table(x, file='x.tsv', quote=FALSE, sep='\t', row.names=FALSE),/code>
+<code>> write.table(x, file='x.tsv', quote=FALSE, sep='\t', row.names=FALSE)</code><br>
 
 For such a file:
 
