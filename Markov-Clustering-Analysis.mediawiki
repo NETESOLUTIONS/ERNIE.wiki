@@ -18,33 +18,34 @@ We analyzed the titles and abstracts for all the articles in all the clusters (>
 
 Python libraries used: <code>NLTK</code> and <code>TextBlob</code> 
 
-# Lemmatization based on parts-of-speech (POS) tagging 
-We use lemmatization of tokens and not stemming in order to preserve the token and its context. The tokens are lemmatized based on POS tagging. The four POS considered are  
-* adjective 
-* noun 
-* verb 
-* adverb 
+# Lemmatization based on parts-of-speech (POS) tagging
+#* We use lemmatization of tokens and not stemming in order to preserve the token and its context. The tokens are lemmatized based on POS tagging. The four POS considered are  
+#** adjective 
+#** noun 
+#** verb 
+#** adverb 
 
-For all other types of parts of speech (including those not classified at all) the token is mapped to 'noun' by default.
+#*For all other types of parts of speech (including those not classified at all) the token is mapped to 'noun' by default.
   
 # Stop-word removal 
-We have a stop_word list of 513 tokens comprising of basic NLTK stop-words, PubMed stop-words, and a select list of tokens from the most top 500 most frequent tokens in our dataset.  
+#* We have a stop_word list of 513 tokens comprising of basic NLTK stop-words, PubMed stop-words, and a select list of tokens from the most top 500 most frequent tokens in our dataset.  
 
 # Unigrams/Bigrams
-In general, it is preferred to use unigrams (single word tokens) for computing text-similarity and Jensen-Shannon Divergence (JSD). We tested using bigrams as a more stringent criterion in order to check topic-homogeneity of each cluster.   
+#* In general, it is preferred to use unigrams (single word tokens) for computing text-similarity and Jensen-Shannon Divergence (JSD). 
+#* We tested using bigrams as a more stringent criterion in order to check topic-homogeneity of each cluster.   
 
 
 === Exploratory Analysis ===
 
 [https://github.com/NETESOLUTIONS/ERNIE/blob/master/P2_studies/theta_plus/MCL%20Text%20Analysis.ipynb Python file]
 
-For the top 10 clusters <code>(ncf_20)<code> by size we computed cosine similarity of word vectors based on: 
+For the top 10 clusters <code>(ncf_20)</code> by size we computed cosine similarity of word vectors based on: 
  
 * Text-matching: 
-We identified the top 30 most frequent tokens under each cluster.  
+#* We identified the top 30 most frequent tokens under each cluster.  
  
 * Topic Modeling using Latent Dirichlet Allocation (LDA): 
-Single-topic assumption - In order to check if MCL clusters generate clusters with articles based on the same/similar topics, we ran LDA under the condition of one underlying topic distribution for each cluster.  
+#* Single-topic assumption - In order to check if MCL clusters generate clusters with articles based on the same/similar topics, we ran LDA under the condition of one underlying topic distribution for each cluster.  
 
 
 === Jensen Shannon Divergence ===
