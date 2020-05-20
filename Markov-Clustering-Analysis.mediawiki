@@ -29,7 +29,8 @@ Python libraries used: <code>NLTK</code> and <code>TextBlob</code>
 [https://github.com/NETESOLUTIONS/ERNIE/blob/master/P2_studies/theta_plus/MCL%20Text%20Analysis.ipynb Python file]
 For the top 10 clusters <code>(ncf_20)</code> by size we computed cosine similarity of word vectors based on: 
 * Text-matching: 
-** We identified the top 30 most frequent tokens under each cluster.  * Topic Modeling using Latent Dirichlet Allocation (LDA): 
+** We identified the top 30 most frequent tokens under each cluster.  
+* Topic Modeling using Latent Dirichlet Allocation (LDA): 
 ** Single-topic assumption - In order to check if MCL clusters generate clusters with articles based on the same/similar topics, we ran LDA under the condition of one underlying topic distribution for each cluster.  
 === Jensen Shannon Divergence ===
 * Jensen Shannon Divergence (JSD) is a measure of dissimilarity between two probability distributions (0 <  JSD < 1), where 0 means that the two distributions are no different.  
