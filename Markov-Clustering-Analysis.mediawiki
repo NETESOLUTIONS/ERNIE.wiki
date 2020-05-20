@@ -27,6 +27,7 @@ Python libraries used: <code>NLTK</code> and <code>TextBlob</code>
 #* We tested using bigrams as a more stringent criterion in order to check topic-homogeneity of each cluster.   
 === Exploratory Analysis ===
 [https://github.com/NETESOLUTIONS/ERNIE/blob/master/P2_studies/theta_plus/MCL%20Text%20Analysis.ipynb Python file]
+
 For the top 10 clusters <code>(ncf_20)</code> by size we computed cosine similarity of word vectors based on: 
 * Text-matching: 
 ** We identified the top 30 most frequent tokens under each cluster.  
@@ -42,14 +43,11 @@ For the top 10 clusters <code>(ncf_20)</code> by size we computed cosine similar
 ** Bigrams - all tokens retained  
 ** Unigrams -  tokens with frequency 1 in the whole cluster removed
 === Coherence ===
-As per Boyack et al,  for cluster i, coherence (cohi) is measure by:  
-<math>coh_i = JSD(rand)_i - JSD(actual)_i</math> 
-where, JSD(rand) for a cluster size of size <math>n</math> is based on the average JSD of 50 clusters of size <math>n</math> drawn randomly from the corpus. (5000 iterations were used in the original paper).  
-Note that Coherence lies between -1 and 1.  
- 
- 
-Python files: 
-Random JSD 
-Coherence 
+* As per Boyack et al,  for cluster <code>i</code>, coherence <code>(coh_i)</code> is measure by:  
+** <code>coh_i = JSD(rand)_i - JSD(actual)_i</code>   where, JSD(rand) for a cluster size of size <code>n</code> is based on the average JSD of 50 clusters of size <code>n</code> drawn randomly from the corpus. (5000 iterations were used in the original paper).  
+** Note that Coherence lies between -1 and 1.  
+*Python file for computing 
+** [https://github.com/NETESOLUTIONS/ERNIE/blob/master/P2_studies/theta_plus/jsd_random.py Random JSD]
+** [https://github.com/NETESOLUTIONS/ERNIE/blob/master/P2_studies/theta_plus/JSD_coherence.ipynb Coherence]
  
 
