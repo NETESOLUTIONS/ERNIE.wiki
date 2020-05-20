@@ -1,6 +1,6 @@
 This page is a walk-through of the steps taken to analyze clusters generated using the Markov Clustering (MCL) algorithm for co-citation data.
 
-For a detailed explanation of running MCL, please see [https://github.com/NETESOLUTIONS/ERNIE/wiki/Markov-Clustering this page].
+For a detailed explanation on running MCL, please see [https://github.com/NETESOLUTIONS/ERNIE/wiki/Markov-Clustering this page].
 
 == MCL ==
 
@@ -44,7 +44,7 @@ For the top 10 clusters <code>(ncf_20)</code> by size we computed cosine similar
 ** Unigrams -  tokens with frequency 1 in the whole cluster removed
 === Coherence ===
 * As per Boyack et al,  for cluster <code>i</code>, coherence <code>(coh_i)</code> is measure by:  
-** <code>coh_i = JSD(rand)_i - JSD(actual)_i</code>   where, JSD(rand) for a cluster size of size <code>n</code> is based on the average JSD of 50 clusters of size <code>n</code> drawn randomly from the corpus. (5000 iterations were used in the original paper).  
+** <code>coh_i = JSD(rand)_i - JSD(actual)_i</code>   where, <code>JSD(rand)</code> for a cluster size of size <code>n</code> is based on the average JSD of 50 clusters of size <code>n</code> drawn randomly from the corpus. (5000 iterations were used in the original paper).  
 ** Note that Coherence lies between -1 and 1.  
 *Python file for computing 
 ** [https://github.com/NETESOLUTIONS/ERNIE/blob/master/P2_studies/theta_plus/jsd_random.py Random JSD]
