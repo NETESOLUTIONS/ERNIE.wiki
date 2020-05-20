@@ -20,10 +20,10 @@ Python libraries used: <code>NLTK</code> and <code>TextBlob</code>
 
 # Lemmatization based on parts-of-speech (POS) tagging 
 We use lemmatization of tokens and not stemming in order to preserve the token and its context. The tokens are lemmatized based on POS tagging. The four POS considered are  
-** adjective 
-** noun 
-** verb 
-** adverb 
+* adjective 
+* noun 
+* verb 
+* adverb 
 
 For all other types of parts of speech (including those not classified at all) the token is mapped to 'noun' by default.
   
@@ -38,9 +38,7 @@ In general, it is preferred to use unigrams (single word tokens) for computing t
 
 [https://github.com/NETESOLUTIONS/ERNIE/blob/master/P2_studies/theta_plus/MCL%20Text%20Analysis.ipynb Python file]
 
-For the top 10 clusters <code>(ncf_20)<code> by size -  
- 
-Cosine similarity of word vectors based on: 
+For the top 10 clusters <code>(ncf_20)<code> by size we computed cosine similarity of word vectors based on: 
  
 * Text-matching: 
 We identified the top 30 most frequent tokens under each cluster.  
