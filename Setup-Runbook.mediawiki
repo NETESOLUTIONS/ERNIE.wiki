@@ -105,6 +105,10 @@ References:
 * <code>7-Zip</code>: <code>yum install -y p7zip</code>
 * <code>glances</code>, a system monitoring tool : <code>sudo yum install -y glances</code>
 
+==== C SDK ====
+
+* libtool: <code>sudo yum install -y libtool</code>
+
 ==== Configure authentication, groups and users ====
 
 # Increase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
