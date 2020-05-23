@@ -13,7 +13,6 @@ Security Center > Security policy > {subscription} > View effective policy > {po
 * This requires subscription owner privileges
 # Disk encryption should be applied on virtual machines = Disabled
 
-
 == Linux VM ==
 === Create Azure VM ===
 
@@ -105,9 +104,12 @@ References:
 * <code>7-Zip</code>: <code>yum install -y p7zip</code>
 * <code>glances</code>, a system monitoring tool : <code>sudo yum install -y glances</code>
 
-==== C SDK ====
+==== SDKs ====
 
+These SDKs are needed e.g. to compile <code>monit</code> sources:
 * libtool: <code>sudo yum install -y libtool</code>
+* PAM development support: <code>sudo yum install -y pam-devel</code>
+* SSL header files: <code>sudo yum install -y openssl-devel</code>
 
 ==== Configure authentication, groups and users ====
 
