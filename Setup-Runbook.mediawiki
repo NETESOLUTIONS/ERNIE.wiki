@@ -288,7 +288,6 @@ Allocate hard drive space and create tablespaces. See [https://github.com/NETESO
 # <code>index_tbs</code> for all indexes
 # <code>temp_tbs</code> for the Postgres <code>temp_tablespace</code> and for all staging tables
 # <code>user_tbs</code> for the Postgres <code>default_tablespace</code> and for non-public (user) objects
-# <code>betausers_tbs</code> for non-public (user) objects
 # <code>ernie1_museum_tbs</code> for the data moved from ERNIE1
 
 == (Neo4j Server) Neo4j ==
