@@ -21,7 +21,7 @@ ERNIE has a single Dev/Prod environment. Access to all servers is limited to SSH
 === Servers ===
 
 Obtain server DNS names from a team member.
-* OS: CentOS Linux release 7.4.1708 (Core)
+* OS: CentOS 7 Linux
 
 # <code>ernie2</code>
 #* Azure Standard D8s v3: 8 VCPUs, 32 GB RAM
