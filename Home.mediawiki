@@ -8,14 +8,6 @@ See [https://github.com/NETESOLUTIONS/ERNIE_private/wiki ERNIE private team Wiki
 ** Yubikey
 * Operational Runbook
 
-== Big Picture ==
-
-[[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram.png]]
-* [https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram.png Image link / zoom-in]
-* Legend:[[https://github.com/NETESOLUTIONS/ERNIE/raw/master/Architectural%20Model/System%20Context%20Diagram%20Legend.png]]
-
-Also see [[Operations#Deployment_and_Infrastucture|Deployment and Infrastucture]].
-
 == Infrastructure ==
 
 ERNIE has a single Dev/Prod environment. Access to all servers is limited to SSH (port 22). Services running on other ports can be accessed over [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Config/SSH%20Tunnel%20Manager SSH tunnels].
