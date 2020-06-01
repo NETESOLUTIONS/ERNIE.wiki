@@ -5,12 +5,13 @@
 See the entire technical stack below along with the reasoning behind choosing particular components in ''italics''. Unless specified, all software is Free and/or Open Source.
 
 == DBMSes ==
-* RDBMS: [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes PostgreSQL] 9.6.x
-** ''HBase HDInsight cluster as an alternative is not beneficial.''
-* Graph DB: [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Neo4j Neo4j] v3.4.x
-* Search Index DB: Apache Solr 7.1.0 on [https://github.com/NETESOLUTIONS/tech/wiki/Unix-Recipes CentOS Linux] 7.3.x
+
+* RDBMS: [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes PostgreSQL] 12
+** ''HBase HDInsight cluster as an alternative was not found to have a lot of value-add.''
+* Graph DB: [https://github.com/NETESOLUTIONS/tech/wiki/Database-Recipes#Neo4j Neo4j] 3.5
 
 === ETL ===
+
 * Python 3 (Anaconda3 distribution)
 ** New code should use Python 3
 ** Updated modules should be upgraded to Python 3 and tested
@@ -18,6 +19,7 @@ See the entire technical stack below along with the reasoning behind choosing pa
 * Legacy: Python 2.7 (Anaconda2 distribution)
 
 === API ===
+
 * GraphQL
 * Python 2
 ** Web server: Flask 
@@ -25,20 +27,18 @@ See the entire technical stack below along with the reasoning behind choosing pa
 ** ORM: SQLAlchemy
 
 == Tools and Infrastructure ==
-* OS: [https://github.com/NETESOLUTIONS/tech/wiki/Unix-Recipes CentOS Linux] 7.4
+
+* OS: [https://github.com/NETESOLUTIONS/tech/wiki/Unix-Recipes CentOS 7 Linux]
 * Cloud hosting: [https://github.com/NETESOLUTIONS/tech/wiki/Microsoft-Azure-Recipes Microsoft Azure]
 * [https://github.com/NETESOLUTIONS/tech/wiki/Performance-and-Monitoring-Recipes Monitoring]
 ** [ ] TBD. Server resources and performance: Azure Linux Diagnostic Extension
 ** Service heartbeat and automatic restarts: monit
 * Version Control: [https://github.com/NETESOLUTIONS/tech/wiki/Git-and-GitHub-Recipes Git]
 * Continuous Integration: [https://github.com/NETESOLUTIONS/tech/wiki/Continuous-Integration-(CI)-and-Continuous-Delivery-(CD)-Recipes Jenkins]
-* Developers' IDE: [https://github.com/NETESOLUTIONS/tech/wiki/Database-Tools#JetBrains_DataGrip_or_IntelliJ_IDEA_Ultimate DataGrip]
+* Developers' IDE: [https://github.com/NETESOLUTIONS/tech/wiki/Database-Tools#JetBrains_DataGrip_or_IntelliJ_IDEA_Ultimate JetBrains DataGrip]
 * SSH tunneling: (Mac) [https://www.tynsoe.org/v2/stm SSH Tunnel Manager]
 * Tickets: [https://github.com/NETESOLUTIONS/tech/wiki/Issue-(Ticket)-Management-Recipes#JIRA JIRA]
 * Automated Testing:
 ** [http://pgtap.org pgTap]
 ** [https://wiki.jenkins.io/display/JENKINS/TAP+Plugin Jenkins TAP Plugin]
 * Anti-virus: <code>ClamAV</code>
-
-== Documentation ==
-* [http://wokinfo.com/wok-ws-docs Web of Science Web Services]
