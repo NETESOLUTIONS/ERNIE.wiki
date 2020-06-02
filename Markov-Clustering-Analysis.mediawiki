@@ -23,8 +23,11 @@ Python libraries used: <code>NLTK</code> and <code>TextBlob</code>
 # Stop-word removal 
 #* We have a stop_word list of 513 tokens comprising of basic NLTK stop-words, PubMed stop-words, and a select list of tokens from the most top 500 most frequent tokens in our dataset.  
 # Unigrams/Bigrams
-#* In general, it is preferred to use unigrams (single word tokens) for computing text-similarity and Jensen-Shannon Divergence (JSD). 
-#* We tested using bigrams as a more stringent criterion in order to check topic-homogeneity of each cluster.   
+#* We tested using bigrams as a more stringent criterion in order to check topic-homogeneity of each cluster.  
+#* In general, it is preferred to use unigrams (single word tokens) for computing text-similarity and Jensen-Shannon Divergence (JSD). Using bigrams leads to the following issues:
+#** if we retain _all_ tokens for our textual analysis, we end up with an extremely large text corpus - this ultimately leads to computational issues. Also, most of the bigrams occur only once per cluster (more than 95% of the time) , thereby not aiding the analysis. 
+#** if we decide to limit the size of the corpus by setting a threshold such as only retaining those tokens that occur more than once per cluster, we end up with empty documents (articles) within clusters after pre-processing, which ultimately leads to no JSD computed for that article - for random JSD computation. 
+#** However, with unigrams, even after removing tokens that show up only once per cluster, we are able to retain a significant proportion of the tokens for analysis.
 === Exploratory Analysis ===
 [https://github.com/NETESOLUTIONS/ERNIE/blob/master/P2_studies/theta_plus/MCL%20Text%20Analysis.ipynb Python file]
 
