@@ -1,4 +1,4 @@
-This page is a walk-through of the steps taken to analyze clusters generated using the Markov Clustering (MCL) algorithm for co-citation data.
+This page is a walk-through of the steps taken to analyze clusters generated using the Markov Clustering (MCL) algorithm for bibliometric data.
 
 For a detailed explanation on running MCL, please see [https://github.com/NETESOLUTIONS/ERNIE/wiki/Markov-Clustering this page].
 
@@ -9,6 +9,10 @@ There are two main parameters for running MCL on an input graph - '''Inflation''
 We used four different values for inflation - <code>2.0, 3,0, 4.0, 6.0</code>, while keeping expansion constant, at <code>2.0</code>
 Also see the [https://micans.org/mcl/ MCL page] for additional options. 
 
+# Clusters with <code>unshuffled</code> edges:
+This is the original output of the Markov Clustering algorithm that we wish to analyze by way of conductance and coherence. A paired edge-list is supplied. This may be a pair of articles where one cites the other or a pair that has been co-cited. 
+# Clusters with <code>shuffled</code> edges:
+Once the algorithm has finished assigning clusters, we can obtain a randomized clustering of the original edge-list by shuffling the edges. This serves as a baseline comparison for the MCL output. 
 == Text-Based Analysis == 
 We analyzed the titles and abstracts for all the articles in all the clusters (>= size 10) in each clustering.
 === Text Pre-processing ===
@@ -25,7 +29,7 @@ Python libraries used: <code>NLTK</code> and <code>TextBlob</code>
 # Unigrams/Bigrams
 #* We tested using bigrams as a more stringent criterion in order to check topic-homogeneity of each cluster.  
 #* In general, it is preferred to use unigrams (single word tokens) for computing text-similarity and Jensen-Shannon Divergence (JSD). Using bigrams leads to the following issues:
-#** if we retain _all_ tokens for our textual analysis, we end up with an extremely large text corpus - this ultimately leads to computational issues. Also, most of the bigrams occur only once per cluster (more than 95% of the time) , thereby not aiding the analysis. 
+#** if we retain all tokens for our textual analysis, we end up with an extremely large text corpus - this ultimately leads to computational issues. Also, most of the bigrams occur only once per cluster (more than 95% of the time) , thereby not aiding the analysis. 
 #** if we decide to limit the size of the corpus by setting a threshold such as only retaining those tokens that occur more than once per cluster, we end up with empty documents (articles) within clusters after pre-processing, which ultimately leads to no JSD computed for that article - for random JSD computation. 
 #** However, with unigrams, even after removing tokens that show up only once per cluster, we are able to retain a significant proportion of the tokens for analysis.
 === Exploratory Analysis ===
