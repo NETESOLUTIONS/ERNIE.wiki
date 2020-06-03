@@ -48,7 +48,8 @@ For the top 10 clusters <code>(ncf_20)</code> by size we computed cosine similar
 ** Bigrams - tokens with frequency 1 in the whole cluster removed 
 ** Bigrams - all tokens retained  
 ** Unigrams -  tokens with frequency 1 in the whole cluster removed
-* For direct-citation data, we solely used unigrams 
+* For direct-citation data, we used unigrams. 
+* JSD was computed using the <code>distance.jensenshannon</code> function of the <code>scipy.spatial</code> module. Note that this function produces the Jensen-Shannon Distance, which is the square root of the Jensen-Shannon Divergence. 
 === Coherence ===
 * As per Boyack et al,  for cluster <code>i</code>, coherence <code>(coh_i)</code> is measure by:  
 ** <code>coh_i = JSD(rand)_i - JSD(actual)_i</code>   where, <code>JSD(rand)</code> for a cluster size of size <code>n</code> is based on the average JSD of 50 clusters of size <code>n</code> drawn randomly from the corpus. (5000 iterations were used in the original paper).  
@@ -56,5 +57,7 @@ For the top 10 clusters <code>(ncf_20)</code> by size we computed cosine similar
 *Python file for computing 
 ** [https://github.com/NETESOLUTIONS/ERNIE/blob/master/P2_studies/theta_plus/jsd_random.py Random JSD]
 ** [https://github.com/NETESOLUTIONS/ERNIE/blob/master/P2_studies/theta_plus/JSD_coherence.ipynb Coherence]
- 
+
+=== Computational Efficiency === 
+Text pre-processing and term-frequency computation are memory-intensive operations. We used the <code>swifter</code> and <code>multiprocessing</code> libraries for parallel processing. 
 
