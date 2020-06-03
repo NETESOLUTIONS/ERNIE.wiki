@@ -44,10 +44,11 @@ For the top 10 clusters <code>(ncf_20)</code> by size we computed cosine similar
 * In accordance with [https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0018029 Boyack et al],  we first calculated article-level token probabilities by computing the probability of all tokens in the article, i.e., the frequencies of the tokens relative to the counts of all tokens in the article taken together after pre-processing the title and abstract and concatenating them.  
 * Next, we computed cluster-level token probabilities by computing the frequencies of the tokens relative to the counts of all tokens in the entire cluster.  
 * JSD was then computed between each article and the cluster for all clusters within each clustering. For each cluster, the Cluster JSD is the arithmetic mean of all article-cluster JSDs. 
-* This was done for three types of text pre-processing (data attached) : 
+* This was done for three types of text pre-processing for co-citation data: 
 ** Bigrams - tokens with frequency 1 in the whole cluster removed 
 ** Bigrams - all tokens retained  
 ** Unigrams -  tokens with frequency 1 in the whole cluster removed
+* For direct-citation data, we solely used unigrams 
 === Coherence ===
 * As per Boyack et al,  for cluster <code>i</code>, coherence <code>(coh_i)</code> is measure by:  
 ** <code>coh_i = JSD(rand)_i - JSD(actual)_i</code>   where, <code>JSD(rand)</code> for a cluster size of size <code>n</code> is based on the average JSD of 50 clusters of size <code>n</code> drawn randomly from the corpus. (5000 iterations were used in the original paper).  
