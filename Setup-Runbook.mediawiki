@@ -37,7 +37,7 @@ Security Center > Security policy > {subscription} > View effective policy > {po
 # Create
 # Configure public DNS
 
-=== Setup Linux ===
+=== Set up system ===
 ==== Customize ====
 
 ```Bash
@@ -104,7 +104,7 @@ References:
 * <code>7-Zip</code>: <code>yum install -y p7zip</code>
 * <code>glances</code>, a system monitoring tool : <code>sudo yum install -y glances</code>
 
-==== SDKs ====
+==== Linux SDKs ====
 
 These SDKs are needed e.g. to compile <code>monit</code> sources:
 * libtool: <code>sudo yum install -y libtool</code>
@@ -155,15 +155,18 @@ sudo systemctl disable firewalld
 * If the project decides to enforce tunneling, Azure firewall (Azure dashboard > Network security group) should be used.
 
 === Set up Backup ===
+
 Azure Dashboard > Virtual Machines > {server} > Backup >
 # Recovery Services vault > Select existing = <code>ERNIE-LRS</code>
 # Choose backup policy = <code>Maximum-9-points</code>
 # Enable Backup
 
 === Azure Linux Diagnostic Extension ===
+
 * [ ] TBD. [https://serverfault.com/questions/894671/ms-azure-linux-diagnostic-extension-3-0-does-not-post-metrics-to-azure/ This is currently not working on either of ERNIE servers]
 
 ==== Generate a SAS token ====
+
 As of this writing, [https://serverfault.com/questions/894671/ms-azure-linux-diagnostic-extension-3-0-does-not-post-metrics-to-azure this works correctly only in Azure Power Shell] on Windows. This could be done on your own machine.
 * Install Azure PowerShell from an admin PowerShell prompt:
 ```PowerShell
@@ -185,6 +188,7 @@ echo $accountSAS
 * Reference: [https://docs.microsoft.com/en-us/powershell/azure/install-azurerm-ps?view=azurermps-5.2.0 Install and configure Azure PowerShell]
 
 ==== Install ====
+
 Plug in the SAS token and execute the following script under <code>sudo</code> on a monitored server:
 ```Bash
 #!/usr/bin/env bash
@@ -223,6 +227,7 @@ az vm extension set --publisher Microsoft.Azure.Diagnostics --name LinuxDiagnost
 * Reference: [https://docs.microsoft.com/en-us/azure/virtual-machines/linux/diagnostic-extension Use Linux Diagnostic Extension to monitor metrics and logs]
 
 == ClamAV ==
+
 ```Bash
 sudo yum install -y epel-release
 sudo yum install -y clamav-server clamav-data clamav-update clamav-filesystem clamav clamav-scanner-systemd clamav-devel clamav-lib clamav-server-systemd
@@ -265,12 +270,14 @@ For more info, see [https://hostpresto.com/community/tutorials/how-to-install-cl
 
 == Postgres ==
 === Installation ===
+
 # Install Postgres per [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Install the recipes]
 # Configure Postgres per [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Initial_Configuration the recipes]
 # Set up [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Linux_Set_Up_User_Access user access]
 # Add <code>postgres</code> user to the <code>erniecore</code> group: <code>sudo usermod -a -G erniecore postgres</code> and restart Postgres
 
 === Default client parameters ===
+
 * <code>/etc/profile.d/postgres_defaults.sh</code>:
 ```Bash
 export PGDATA=/var/lib/pgsql/11/data
@@ -291,6 +298,8 @@ Allocate hard drive space and create tablespaces. See [https://github.com/NETESO
 # <code>ernie1_museum_tbs</code> for the data moved from ERNIE1
 
 == (Neo4j Server) Neo4j ==
+
+* Install [https://github.com/NETESOLUTIONS/tech/wiki/Java-Recipes#Red_Hat__CentOS_Linux_family Java 11]
 * Install Neo4j per [https://github.com/NETESOLUTIONS/tech/wiki/Neo4j-Recipes#Red_HatCentOS_Linux the Neo4j recipes]
 * Add <code>neo4j</code> user to the core group: <code>sudo usermod -a -G erniecore neo4j</code>
 
