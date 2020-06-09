@@ -33,7 +33,7 @@ Security Center > Security policy > {subscription} > View effective policy > {po
 # Management
 #* OS guest diagnostics = on
 # Tags
-#* Add vm 👍 
+#* Add <code>vm</code>
 # Create
 # Configure public DNS
 
@@ -101,7 +101,7 @@ References:
 * <code>lftp</code>, an FTP client: <code>sudo yum install -y lftp</code>
 * <code>sudo yum install -y nano</code>
 ** ''Some people don't use emacs nor vi''
-* <code>7-Zip</code>: <code>yum install -y p7zip</code>
+* <code>7-Zip</code>: <code>sudo yum install -y p7zip</code>
 * <code>glances</code>, a system monitoring tool : <code>sudo yum install -y glances</code>
 
 ==== Linux SDKs ====
