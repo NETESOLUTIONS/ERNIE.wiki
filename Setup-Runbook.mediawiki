@@ -21,7 +21,7 @@ Security Center > Security policy > {subscription} > View effective policy > {po
 #* Name = <code>ernie-{purpose}</code>
 # Basic
 #* Region = <code>East US 2</code>
-#* Image = <code>CIS CentOS Linux 7 Benchmark L1</code>
+#* Image = <code>CIS CentOS Linux 7.5</code>
 #* Select an appropriate server size
 # Disks
 #* Add an appropriate number of premium storage disks
@@ -33,7 +33,7 @@ Security Center > Security policy > {subscription} > View effective policy > {po
 # Management
 #* OS guest diagnostics = on
 # Tags
-#* Add <code>vm</code>
+#* Add <code>vm</code> = {VM name}
 # Create
 # Configure public DNS
 
