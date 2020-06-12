@@ -106,7 +106,7 @@ References:
 
 ==== Linux SDKs ====
 
-These SDKs are needed e.g. to compile <code>monit</code> sources:
+Compiling <code>monit</code> sources:
 * libtool: <code>sudo yum install -y libtool</code>
 * PAM development support: <code>sudo yum install -y pam-devel</code>
 * SSL header files: <code>sudo yum install -y openssl-devel</code>
@@ -329,7 +329,30 @@ Allocate hard drive space and create tablespaces. See [https://github.com/NETESO
 References: 
 # [http://docs.anaconda.com/anaconda/install/linux/ Anaconda Documentation - Installing on Linux]
 
+== C++ 14+ ==
+
+* <code>sudo yum install -y centos-release-scl</code>: Software Collections, also known as SCL is a community project that allows you to build, install, and use multiple versions of software on the same system, without affecting system default packages.
+* <code>sudo yum install -y devtoolset-9</code> 
+* Activate the Developer Toolset 9 environment with: <code>scl enable devtoolset-9 bash</code>
+
+== HipMCL ==
+
+* [ ] TBD this might be optional. Install [https://www.mpich.org/ MPICH]. Download sources, unarchive and:
+```Bash
+mkdir build
+../configure
+make
+# Using the default installation directory: /usr/local/bin
+sudo make install
+```
+* Install C++ 14+ and activate the Developer Toolset 9 environment
+* [https://bitbucket.org/azadcse/hipmcl/downloads/ Download latest sources] and unarchive.
+* <code>cmake .</code>
+* <code>make</code>
+* <code>suco cp -v bin/* /usr/local/bin/</code>
+
 == Jenkins ==
+
 * Install Jenkins per [https://github.com/NETESOLUTIONS/tech/wiki/Continuous-Integration-(CI)-and-Continuous-Delivery-(CD)-Recipes#RedHatCentOS_Linux the Jenkins recipes]
 ** Move Jenkins user to the main <code>pardicore</code> group: <code>sudo usermod -g pardicore jenkins</code>
 ** Use <code>/erniedev_data1/jenkins_home</code> as <code>JENKINS_HOME</code>
