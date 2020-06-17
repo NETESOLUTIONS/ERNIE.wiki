@@ -14,7 +14,7 @@ ERNIE has a single Dev/Prod environment. Access to all servers is limited to SSH
 * [http://localhost:58080 ERNIE Jenkins]
 * [http://localhost:57474 ERNIE Neo4j]
 * [http://localhost:4287 ERNIE Upsource]
-* [https://netesolutions.github.io/ERNIE/ Public website] (GitHub Pages)
+* [https://netesolutions.github.io/ernie_homepage Public website] (GitHub Pages)
 * Hosting at Microsoft Azure ([https://portal.azure.com/#blade/HubsExtension/ResourceMenuBlade/overview/id/%2Fsubscriptions%2Fefbef82a-58a0-4853-bad2-3bdc1236ec8f NETE Azure Pay-As-You-Go subscription])
 * [https://portal.azure.com Azure Dashboard]
 
