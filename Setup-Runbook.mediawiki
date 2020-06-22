@@ -90,6 +90,16 @@ References:
 * [https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest Azure CLI]
 * [https://github.com/Microsoft/omi/issues/514 Azure OMI user automatically created]
 
+==== Set up log rotation ====
+
+Upload <code>logrotate</code>configuration from the repo to e.g. <code>~/Workspaces/ERNIE/Config/storage/etc</code>, then:
+```Bash
+sudo cp -Rv ~/Workspaces/ERNIE/Config/storage/etc /
+
+# Fix SELinux context user for some log files
+sudo chcon -u system_u /var/log/*
+```
+
 ==== GNU Parallel ====
 
 * <code>sudo yum install -y parallel</code>
