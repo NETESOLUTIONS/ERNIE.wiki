@@ -396,7 +396,14 @@ For the <code>#ernie-notifications</code> channel:
 #* Save
 
 == monit ==
-* <code>sudo yum install -y monit</code>
+
+* Install Monit v5.26.0: <code>sudo yum install -y monit</code>
+* Install Monit v5.26.1 patch: upload and extract [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/Patch/monit-5.26.1.zip the patched binary], then
+```Bash
+sudo mv -v /usr/bin/monit /usr/bin/monit-5.26.0
+sudo cp -v monit-5.26.1/monit /usr/bin/
+sudo chmod u+x /usr/bin/monit
+```
 * <code>sudo systemctl enable monit</code>
 * Customize [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monitrc /etc/monitrc]. This file should be owned by <code>root</code>.
 ** Set mail alerts to go to Slack (see above)
