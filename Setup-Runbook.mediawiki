@@ -116,7 +116,7 @@ sudo chcon -u system_u /var/log/*
 
 ==== Linux SDKs ====
 
-Compiling <code>monit</code> sources:
+E.g. packages required for compiling <code>monit</code> sources:
 * libtool: <code>sudo yum install -y libtool</code>
 * PAM development support: <code>sudo yum install -y pam-devel</code>
 * SSL header files: <code>sudo yum install -y openssl-devel</code>
@@ -387,7 +387,7 @@ sudo make install
 == Slack Integrations ==
 For the <code>#ernie-notifications</code> channel:
 # [https://neteteam.slack.com/apps/A0F7VRFKN-jenkins-ci Create a Jenkins integration]
-# [https://neteteam.slack.com/apps/A0F81496D-email Create an email integration] for [[Setup#monit|monit]]
+# [https://neteteam.slack.com/apps/A0F81496D-email Create an email integration] for [[Setup-Runbook#monit|monit]]
 # Add [https://neteteam.slack.com/apps/A8GBNUWU8-github GitHub Slack app]. In the channel: <code>/github subscribe NETESOLUTIONS/ERNIE</code>
 # JIRA integration: JIRA Administration > Projects > ERNIE > Slack integration >
 #* Add Team > NETEtysons
