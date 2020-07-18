@@ -398,28 +398,11 @@ For the <code>#ernie-notifications</code> channel:
 
 == monit ==
 
-* Install Monit v5.26.0: <code>sudo yum install -y monit</code>
-* Install Monit v5.26.1 patch: upload and extract [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/Patch/monit-5.26.1.zip the patched binary], then
-```Bash
-sudo mv -v /usr/bin/monit /usr/bin/monit-5.26.0
-sudo cp -v monit-5.26.1/monit /usr/bin/
-sudo chmod u+x /usr/bin/monit
-```
-* <code>sudo systemctl enable monit</code>
-* Customize [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Monit/etc/monitrc /etc/monitrc]. This file should be owned by <code>root</code>.
-** Set mail alerts to go to Slack (see above)
-** Set server resource taxing alerts:
-```
-check system $HOST
-  if loadavg (1min) > 4 then alert
-  if loadavg (5min) > 2 then alert
-  if cpu usage > 95% for 10 cycles then alert
-  if memory usage > 75% then alert
-  if swap usage > 25% then alert
-```
+* Install: <code>sudo yum install -y monit</code>
 * <code>sudo systemctl start monit</code>
 * After you install and start a service, set up monitoring for all services running on particular server, e.g.:
 *# Upload and copy all monit configuration files from [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Config the Config directory]: <code>sudo cp -v ~/Workspaces/ERNIE/Config/**/etc/monit.d/*.conf /etc/monit.d</code>
+*# For Postgres: <code>SQL> CREATE DATABASE root OWNER root;</code>
 *# <code>sudo monit reload</code>
 * To check monitored status, use <code>sudo monit summary</code>. To check service details, use <code>sudo monit status</code>.
 
