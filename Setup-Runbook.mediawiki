@@ -86,7 +86,7 @@ HEREDOC
 
 
 # Add a Midnight Commander CentOS 7 binary repo
-sudo wget http://download.opensuse.org/repositories/home:/laurentwandrebeck:/mc/CentOS_7/home:laurentwandrebeck:mc.repo /etc/yum.repos.d/
+sudo wget http://download.opensuse.org/repositories/home:/laurentwandrebeck:/mc/CentOS_7/home:laurentwandrebeck:mc.repo -O /etc/yum.repos.d/mc.repo
 ```
 
 References:
