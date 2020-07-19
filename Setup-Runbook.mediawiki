@@ -383,9 +383,11 @@ sudo make install
 * Use Slack integration tokens from the integration created in Slack
 
 == Upsource ==
+
 * Install and configure Docker Distribution per the [https://github.com/NETESOLUTIONS/tech/wiki/Code-Review-Systems#JetBrains_Upsource Code Review Systems recipes] using <code>UPSOURCE_HOME=/erniedev_data1/upsource</code>
 
 == Slack Integrations ==
+
 For the <code>#ernie-notifications</code> channel:
 # [https://neteteam.slack.com/apps/A0F7VRFKN-jenkins-ci Create a Jenkins integration]
 # [https://neteteam.slack.com/apps/A0F81496D-email Create an email integration] for [[Setup-Runbook#monit|monit]]
@@ -402,7 +404,7 @@ For the <code>#ernie-notifications</code> channel:
 * <code>sudo systemctl start monit</code>
 * After you install and start a service, set up monitoring for all services running on particular server, e.g.:
 *# Upload and copy all monit configuration files from [https://github.com/NETESOLUTIONS/ERNIE/tree/master/Config the Config directory]: <code>sudo cp -v ~/Workspaces/ERNIE/Config/**/etc/monit.d/*.conf /etc/monit.d</code>
-*# For Postgres: <code>SQL> CREATE DATABASE root OWNER root;</code>
+*# For Postgres: <code>SQL> CREATE USER root WITH PASSWORD :'password'; CREATE DATABASE root OWNER root;</code>
 *# <code>sudo monit reload</code>
 * To check monitored status, use <code>sudo monit summary</code>. To check service details, use <code>sudo monit status</code>.
 
