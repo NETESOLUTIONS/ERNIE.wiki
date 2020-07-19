@@ -83,6 +83,10 @@ enabled=1
 gpgcheck=1
 HEREDOC
 } | sudo tee /etc/yum.repos.d/OpenFusion.repo
+
+
+# Add a Midnight Commander CentOS 7 binary repo
+sudo wget http://download.opensuse.org/repositories/home:/laurentwandrebeck:/mc/CentOS_7/home:laurentwandrebeck:mc.repo /etc/yum.repos.d/
 ```
 
 References:
@@ -110,9 +114,9 @@ sudo chcon -u system_u /var/log/*
 
 ==== Interactive Tools ====
 
+* <code>Midnight Commander</code>, an Orthodox File Manager (OFM): <code>sudo yum install -y mc</code>
 * <code>sudo yum install -y nano</code>
 ** ''Some people don't use emacs nor vi''
-* <code>Midnight Commander</code>, an Orthodox File Manager (OFM): <code>sudo yum install -y mc</code>
 * <code>glances</code>, a system monitoring tool: <code>sudo yum install -y glances</code>
 
 ==== Linux SDKs ====
@@ -135,6 +139,7 @@ E.g. packages required for compiling <code>monit</code> sources:
 # Configure SSH: upload and copy [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Linux/etc/ssh/sshd_config sshd_config] file to <code>/etc/ssh/</code>
 
 ==== (Neo4j Server) SSH for System Accounts ====
+
 * Set up [https://github.com/NETESOLUTIONS/ERNIE_Private/wiki#Set_up_System_Accounts SSH for System Accounts]
 
 === Add storage ===
