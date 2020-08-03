@@ -307,7 +307,7 @@ export PGDATABASE=ernie
 
 Allocate hard drive space and create tablespaces. See [https://github.com/NETESOLUTIONS/tech/wiki/Postgres-Recipes#Server_Performance_Tuning Postgres Server Performance Tuning]. Make sure that the Postgres service user which was set up above (<code>postgres</code>) can read and write to the parent and the actual tablespace directories:
 # <code>{module}_tbs</code> per each module
-# <code>p2_studies_tbs</code>, <code>theta_plus_tbs</code>, <code>sb_plus_tbs</code> for large studies
+# <code>p2_studies_tbs</code>, <code>theta_plus_tbs</code>, <code>sb_plus_tbs</code>, <code>tri_citations_tbs</code> for large case study tables
 # <code>index_tbs</code> for all indexes
 # <code>temp_tbs</code> for the Postgres <code>temp_tablespace</code> and for all staging tables
 # <code>user_tbs</code> for the Postgres <code>default_tablespace</code> and for non-public (user) objects
