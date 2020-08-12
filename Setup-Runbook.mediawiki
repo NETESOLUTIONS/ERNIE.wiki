@@ -71,7 +71,7 @@ sudo rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
 sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
 
 ## Add the Open Fusion repo ##
-# GNU Parallel updates beyond v20160222 (as of February 2020), which is a very old version 
+# Get GNU Parallel updates beyond v20160222, which is a very old version 
 
 sudo rpm --import http://repo.openfusion.net/RPM-GPG-KEY-openfusion
 
@@ -86,7 +86,7 @@ HEREDOC
 
 
 # Add a Midnight Commander CentOS 7 binary repo
-sudo wget http://download.opensuse.org/repositories/home:/laurentwandrebeck:/mc/CentOS_7/home:laurentwandrebeck:mc.repo -O /etc/yum.repos.d/mc.repo
+sudo wget http://download.opensuse.org/repositories/home:/laurentwandrebeck:/mc/CentOS_7/home:laurentwandrebeck:mc.repo -O /etc/yum.repos.d/home_laurentwandrebeck_mc.repo
 ```
 
 References:
