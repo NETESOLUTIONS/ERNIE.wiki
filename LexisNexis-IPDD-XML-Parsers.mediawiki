@@ -63,6 +63,6 @@ On the rare occasion that specific records need to be deleted (patents may have 
 
 Refer to entity-relationship diagram (ERD) below for all the tables and corresponding columns that have been created using the scripts above:
 
-[[https://github.com/NETESOLUTIONS/ERNIE/raw/master/LexisNexis/LexisNexis_ERD.png]]
+[[https://github.com/NETESOLUTIONS/ERNIE/blob/master/LexisNexis/LexisNexis_ERD.png]]
 
 
