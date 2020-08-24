@@ -118,6 +118,7 @@ sudo chcon -u system_u /var/log/*
 * <code>sudo yum install -y nano</code>
 ** ''Some people don't use emacs nor vi''
 * <code>glances</code>, a system monitoring tool: <code>sudo yum install -y glances</code>
+* <code>sudo yum install -y qrencode</code>: QR code generation, e.g. for Google Authenticator
 
 ==== Linux SDKs ====
 
