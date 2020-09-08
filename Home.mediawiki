@@ -27,7 +27,7 @@ Obtain server DNS names from a team member.
 # <code>ernie2</code>
 #* Standard D8s v3 (8 vcpus, 32 GiB memory)
 #* 7 x 1 TB disks + the 32 GB OS disk
-# <code>ernie3</code>
+# <code>ernie3</code> (on-demand, restore from the latest backup to provision)
 #* Standard DS15 v2 (20 vcpus, 140 GiB memory)
 #* 2 x 1 TB disks + the 32 GB OS disk
 # <code>ernie-neo4j</code> (on-demand, restore from the latest backup to provision)
