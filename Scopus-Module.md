@@ -19,4 +19,4 @@ keys. The detailed information about each table is in [scopus_tables.sql](/ERNIE
 
 ## Entity-Relationship Diagram
 Refer to entity-relationship diagram (ERD) below for all the tables and corresponding columns that have been created using the scripts above:
-
+![](https://github.com/NETESOLUTIONS/ERNIE/blob/master/Scopus/Scopus_ERD.png)
