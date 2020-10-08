@@ -12,9 +12,10 @@ API access from Lexis/Nexis Intellectual Property Data Direct (IPDD)
 * Password
 
 === Technology Stack ===
+
 * '''OS:''' [https://www.centos.org/centos-linux/ CentOS 7 Linux]
 * '''RDBMS:''' [https://www.postgresql.org/docs/12/index.html Postgres 12]
-* '''ETL:''' [https://www.python.org/downloads/ Python 3]
+* '''ETL:''' [https://www.python.org/downloads/ Python 3] and Bash
 * (Optional) '''Continuous Integration:''' [https://www.jenkins.io Jenkins]
 
 == Lexis/Nexis Patent Data == 
