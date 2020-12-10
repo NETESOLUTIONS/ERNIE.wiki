@@ -117,7 +117,7 @@ sudo chcon -u system_u /var/log/*
 * <code>Midnight Commander</code>, an Orthodox File Manager (OFM): <code>sudo yum install -y mc</code>
 * <code>sudo yum install -y nano</code>
 ** ''Some people don't use emacs nor vi''
-* <code>glances</code>, a system monitoring tool: <code>sudo yum install -y glances</code>
+* <code>glances</code>, advanced <code>top</code>-like server resource stats: <code>sudo yum install -y glances</code>
 * <code>sudo yum install -y qrencode</code>: QR code generation, e.g. for Google Authenticator
 
 ==== Linux SDKs ====
